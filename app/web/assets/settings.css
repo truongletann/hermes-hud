@@ -43,6 +43,9 @@ h2, legend { font-size: 1rem; font-weight: 750; }
 fieldset { border: 0; padding: 0; margin: 0 0 18px; min-inline-size: 0; }
 fieldset + fieldset { padding-top: 5px; }
 legend { padding: 0; margin-bottom: 11px; }
+.screen-controls { margin: 0; padding: 14px 18px 12px; border-top: 1px solid var(--line); }
+.screen-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.screen-state { font-size: .83rem; margin-top: 3px; color: var(--muted); }
 .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .color { display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid var(--line); border-radius: 9px; padding: 5px 8px; min-height: 46px; font-size: .88rem; }
 input[type=color] { width: 38px; height: 36px; padding: 0; border: 0; background: transparent; cursor: pointer; }
@@ -71,5 +74,5 @@ button:hover:not(:disabled) { filter: brightness(1.15); }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .stage { min-height: 180px; padding: 12px; }
   .stage img { max-height: 40vh; }
-  .controls, .panel-title { padding-inline: 12px; }
+  .controls, .panel-title, .screen-controls { padding-inline: 12px; }
 }

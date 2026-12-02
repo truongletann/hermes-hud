@@ -11,10 +11,14 @@ from starlette.staticfiles import StaticFiles
 
 from app.config import ROOT, Settings
 from app.renderer import Dashboard
-from app.state import AgentUpdate, ScreenControl, State, Theme
+from app.state import AgentUpdate, ScreenControl, Snapshot, State, Theme
 
 log = logging.getLogger(__name__)
 WEB_ROOT = ROOT / "app" / "web"
+
+
+def screen_status(snapshot: Snapshot) -> dict:
+    return {"brightness": snapshot.brightness, "power": snapshot.power}
 
 
 def create_api(settings: Settings, state: State, dashboard: Dashboard) -> FastAPI:
@@ -67,13 +71,17 @@ def create_api(settings: Settings, state: State, dashboard: Dashboard) -> FastAP
         return {"accepted": True}
 
     @api.post("/api/screen/brightness", status_code=202, dependencies=[Depends(api_auth)])
+    @api.put("/settings/screen", status_code=202, dependencies=[Depends(web_auth), Depends(settings_write)])
     def update_screen(payload: ScreenControl):
-        snapshot = state.update(**payload.model_dump(exclude_none=True))
-        return {"brightness": snapshot.brightness, "power": snapshot.power}
+        return screen_status(state.update(**payload.model_dump(exclude_none=True)))
 
     @api.get("/settings", dependencies=[Depends(web_auth)])
     def settings_page():
         return FileResponse(WEB_ROOT / "settings.html")
+
+    @api.get("/settings/screen", dependencies=[Depends(web_auth)])
+    def get_screen():
+        return screen_status(state.snapshot())
 
     @api.get("/settings/theme", dependencies=[Depends(web_auth)])
     def theme():

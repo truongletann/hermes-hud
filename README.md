@@ -35,6 +35,8 @@ Mở `http://<IP-Tailscale-của-N100>:8765/settings` trên PC hoặc điện th
 
 Mỗi máy cài từ cùng repo sẽ có mật khẩu, API key, địa chỉ `/settings` và giao diện đã lưu riêng. Dùng địa chỉ của máy cần chỉnh hoặc nhận webhook.
 
+Mục **Màn hình USB** có thanh **Độ sáng** và nút **Cho màn hình ngủ** hoặc **Đánh thức màn hình**. Các lệnh có hiệu lực ngay. Khi dịch vụ khởi động lại, màn hình bật với độ sáng `BRIGHTNESS` từ `.env`.
+
 Trang cài đặt dùng HTTP Basic với mật khẩu riêng. Truy cập qua Tailscale để mã hóa đường truyền, hoặc qua HTTPS nếu có reverse proxy. Giữ cổng 8765 trong mạng tin cậy. `API_HOST=0.0.0.0` lắng nghe trên mọi IPv4 của máy.
 
 ## Hermes Agent trên Hetzner

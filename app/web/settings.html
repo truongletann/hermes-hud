@@ -27,6 +27,18 @@
           <img id="preview" alt="Bản xem trước màn hình Turzx" hidden>
           <p id="loading">Đang tải bản xem trước…</p>
         </div>
+        <fieldset class="screen-controls" id="screen-controls" aria-labelledby="screen-title" disabled>
+          <div class="screen-actions">
+            <div>
+              <h2 id="screen-title">Màn hình USB</h2>
+              <p class="screen-state" id="screen-state"></p>
+            </div>
+            <button id="screen-power" type="button">Cho màn hình ngủ</button>
+          </div>
+          <label class="scale" for="screen-brightness">Độ sáng <output id="brightness-value" for="screen-brightness"></output></label>
+          <input type="range" min="0" max="100" step="1" id="screen-brightness">
+          <p class="notice" id="screen-message" role="status" hidden></p>
+        </fieldset>
       </section>
       <form class="panel controls" id="editor">
         <fieldset id="appearance" disabled>

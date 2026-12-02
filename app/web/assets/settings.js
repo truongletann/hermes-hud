@@ -10,11 +10,66 @@ const names = { cpu: "CPU", ram: "RAM", disk: "Ổ đĩa", hermes: "Hermes Agent
 const preview = byId("preview");
 const status = byId("status");
 const requestHeaders = { "Content-Type": "application/json", "X-Settings-Request": "1" };
+const screenControls = byId("screen-controls");
+const screenBrightness = byId("screen-brightness");
+const screenPower = byId("screen-power");
+const screenMessage = byId("screen-message");
 let theme, defaults, saved, timer, previewRequest, previewUrl;
+let screenSettings;
 
 function message(text, isError = false) {
   status.textContent = text;
   status.dataset.error = String(isError);
+}
+
+function drawScreenControls() {
+  screenBrightness.value = screenSettings.brightness;
+  byId("brightness-value").value = `${screenSettings.brightness}%`;
+  byId("screen-state").textContent = screenSettings.power ? "Đang bật" : "Đang ngủ";
+  screenPower.textContent = screenSettings.power ? "Cho màn hình ngủ" : "Đánh thức màn hình";
+}
+
+function showScreenError(text) {
+  screenMessage.textContent = text;
+  screenMessage.dataset.error = "true";
+  screenMessage.hidden = false;
+}
+
+async function updateScreen(changes) {
+  const focused = document.activeElement;
+  screenControls.disabled = true;
+  screenMessage.hidden = true;
+  try {
+    const response = await fetch("/settings/screen", {
+      method: "PUT", headers: requestHeaders, body: JSON.stringify(changes),
+    });
+    if (!response.ok) throw new Error("Screen update failed");
+    screenSettings = await response.json();
+  } catch {
+    showScreenError("Không gửi được lệnh. Vui lòng thử lại.");
+  } finally {
+    drawScreenControls();
+    screenControls.disabled = false;
+    if (screenControls.contains(focused) && document.activeElement === document.body) focused.focus();
+  }
+}
+
+screenBrightness.addEventListener("input", () => {
+  byId("brightness-value").value = `${screenBrightness.value}%`;
+});
+screenBrightness.addEventListener("change", () => updateScreen({ brightness: Number(screenBrightness.value) }));
+screenPower.addEventListener("click", () => updateScreen({ power: !screenSettings.power }));
+
+async function loadScreenControls() {
+  try {
+    const response = await fetch("/settings/screen");
+    if (!response.ok) throw new Error("Screen settings unavailable");
+    screenSettings = await response.json();
+    drawScreenControls();
+    screenControls.disabled = false;
+  } catch {
+    showScreenError("Không tải được điều khiển màn hình. Hãy tải lại trang.");
+  }
 }
 
 function setSaveState() {
@@ -153,3 +208,4 @@ async function load() {
 }
 
 load();
+loadScreenControls();
