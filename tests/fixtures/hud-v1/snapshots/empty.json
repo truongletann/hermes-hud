@@ -8,6 +8,7 @@
  },
  "sys": {
   "cpu": 0,
+  "cores": 4,
   "temp": null,
   "ram": [
    0,

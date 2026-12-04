@@ -5,6 +5,7 @@
 {"op": "arc", "cx": 120, "cy": 88, "r": 58, "width": 11, "start_deg": 0, "sweep_deg": 360, "color": "#333D47"},
 {"op": "arc", "cx": 120, "cy": 88, "r": 58, "width": 11, "start_deg": 0, "sweep_deg": 84, "color": "#F2A541"},
 {"op": "text", "x": 62, "baseline": 99, "w": 116, "text": "23%", "font": "sans-bold", "size": 30, "color": "#EEF3F7", "align": "center", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 15, "baseline": 25, "w": 210, "text": "4 cores", "font": "sans", "size": 12, "color": "#8FA1B3", "align": "right", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 249, "baseline": 21, "w": 222, "text": "RAM", "font": "sans", "size": 12, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 249, "baseline": 63, "w": 222, "text": "41%", "font": "display", "size": 40, "color": "#FFFFFF", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 249, "baseline": 85, "w": 222, "text": "6,6/16 GB", "font": "sans", "size": 11, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},

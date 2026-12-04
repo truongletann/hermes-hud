@@ -117,6 +117,7 @@ class Collector:
         return {
             "sys": {
                 "cpu": psutil.cpu_percent(),
+                "cores": psutil.cpu_count(logical=False) or psutil.cpu_count(),
                 "temp": cpu_temperature(),
                 "ram": [ram.total - ram.available, ram.total],
                 "disks": disks(),
@@ -140,6 +141,7 @@ def telemetry_payload(sys: dict, hermes: dict | None, weather: dict, design: dic
     def build(mount_limit, name_limit, task_limit, place_limit):
         return {
             "cpu": round(sys.get("cpu") or 0, 1),
+            "cores": sys.get("cores"),
             "temp": None if sys.get("temp") is None else round(sys["temp"], 1),
             "ram": sys.get("ram"),
             "disks": {m: all_disks[m] for m in mounts[:mount_limit]},

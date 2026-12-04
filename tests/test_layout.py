@@ -38,11 +38,11 @@ def test_ops_are_integers_on_screen(name):
 
 
 def test_values_and_placeholders():
-    assert {"23%", "41%", "86%", "tải 2,4 MB/s", "gửi 310 KB/s"} <= set(texts("tong-quan"))
+    assert {"23%", "41%", "86%", "down 2,4 MB/s", "up 310 KB/s"} <= set(texts("tong-quan"))
     assert "CPU · 48 °C" in texts("tong-quan")
     assert "—" in texts("tong-quan-empty")
-    assert "ĐĨA /missing" in texts("views-disk") and "—" in texts("views-disk")
-    assert "tải —" in texts("views-net-empty")
+    assert "DISK /missing" in texts("views-disk") and "—" in texts("views-disk")
+    assert "down —" in texts("views-net-empty")
 
 
 def test_warn_colour_only_when_threshold_crossed():
@@ -79,3 +79,8 @@ def test_formatting_helpers():
     assert mix("#000000", "#FFFFFF", 50) == "#808080"
     snap = {"now": "2026-01-02T03:04:05", "vars": {}}
     assert expand_vars("{ngay} {gio} {ip_lan} {x}", snap) == "02/01/2026 03:04 — {x}"
+
+
+def test_cpu_and_disk_show_cores_and_capacity_and_net_is_english():
+    shown = texts("tong-quan-doc")
+    assert {"4 cores", "412/480 GB", "DISK /", "NETWORK", "down 2,4 MB/s", "up 310 KB/s"} <= set(shown)

@@ -20,7 +20,8 @@ def _readings(ctx: Ctx):
         if ctx.props["show_temp"] and temp is not None:
             label += f" · {half_up(temp)} °C"
         value = sys.get("cpu")
-        return label, value, percent(value), "", history.get("cpu")
+        cores = sys.get("cores")
+        return label, value, percent(value), f"{int(cores)} cores" if cores else "", history.get("cpu")
     if kind == "temp":
         text = DASH if temp is None else f"{half_up(temp)}°"
         return "NHIỆT ĐỘ", temp, text, "", history.get("temp")
@@ -29,7 +30,7 @@ def _readings(ctx: Ctx):
         return "RAM", value, percent(value), detail, history.get("ram")
     mount = ctx.props["mount"]
     value, detail = _usage((sys.get("disks") or {}).get(mount))
-    return f"ĐĨA {mount}", value, percent(value), detail, None
+    return f"DISK {mount}", value, percent(value), detail, None
 
 
 def _one_line(ctx: Ctx, text: str, color: str) -> None:
@@ -38,6 +39,13 @@ def _one_line(ctx: Ctx, text: str, color: str) -> None:
     size = ctx.style.get("size") or 11
     top = ctx.y + (ctx.h - line_height(ctx.text_font, size)) // 2
     ctx.text(top, text, size, color=color)
+
+
+def _aside(ctx: Ctx, label: str, detail: str) -> None:
+    """A detail with no line of its own goes right of the caption, when both fit."""
+    size = ctx.label_size
+    if detail and (len(label) + len(detail) + 1) * size * 6 // 10 <= ctx.w:
+        ctx.text(ctx.y, detail, size, color=ctx.palette["muted"], align="right")
 
 
 def gauge(ctx: Ctx) -> None:
@@ -50,6 +58,7 @@ def gauge(ctx: Ctx) -> None:
     ctx.card()
     top = ctx.label(label)
     bottom = ctx.y + ctx.h
+    kind, shown = ctx.widget["type"], False
     room = max(1, bottom - top)
     level = 0 if value is None else max(0, min(100, value))
     tone, ink = ctx.tone(value), ctx.tone(value, "accent")
@@ -68,12 +77,14 @@ def gauge(ctx: Ctx) -> None:
         size = ctx.style.get("size") or clamp(diameter * 26 // 100, 10, 48)
         ctx.text(cy - line_height(font, size) // 2, text, size, font=font, color=tone,
                  x=cx - radius, w=2 * radius, align="center")
+        _aside(ctx, label, detail)
         return
 
     if view == "history":
         size = ctx.style.get("size") or fit_size(len(text), ctx.w, room // 2 + 6, 12, 40)
         plot = ctx.text(top, text, size, font=font, color=tone) + 2
         ctx.history(samples, ctx.props["history_s"] // 2, ctx.x, plot, ctx.w, bottom - plot, 100, ink)
+        _aside(ctx, label, detail)
         return
 
     bar = view == "bar"
@@ -81,14 +92,17 @@ def gauge(ctx: Ctx) -> None:
     size = ctx.style.get("size") or fit_size(len(text), ctx.w, usable, 12, 40)
     limit = bottom - (8 if bar else 0)
     if not bar:
-        block = line_height(font, size) + (line_height(ctx.text_font, 11) if detail else 0)
+        block = line_height(font, size) + (line_height(ctx.text_font, 11) if detail and kind != "cpu" else 0)
         top += max(0, (limit - top - block) // 2)
     below = ctx.text(top, text, size, font=font, color=tone)
-    if detail and below + line_height(ctx.text_font, 11) <= limit:
+    if detail and kind != "cpu" and below + line_height(ctx.text_font, 11) <= limit:
         ctx.text(below, detail, 11, color=ctx.palette["muted"])
+        shown = True
     if bar:
         ctx.box(ctx.x, bottom - 4, ctx.w, 4, ctx.track, 2)
         ctx.box(ctx.x, bottom - 4, half_up(ctx.w * level / 100), 4, ink, 2)
+    if not shown:
+        _aside(ctx, label, detail)
 
 
 def net(ctx: Ctx) -> None:
@@ -98,17 +112,17 @@ def net(ctx: Ctx) -> None:
     up, down = nets.get(name) or (None, None)
     show, view = ctx.props["show"], ctx.props["view"]
     if ctx.rect[3] <= 40:
-        parts = ([f"tải {rate(down)}"] if show != "up" else []) + ([f"gửi {rate(up)}"] if show != "down" else [])
+        parts = ([f"down {rate(down)}"] if show != "up" else []) + ([f"up {rate(up)}"] if show != "down" else [])
         _one_line(ctx, " · ".join(parts), ctx.tone(down if show != "up" else up))
         return
     ctx.card()
-    top = ctx.label("MẠNG" if iface == "auto" else f"MẠNG {iface}")
+    top = ctx.label("NETWORK" if iface == "auto" else f"NETWORK {iface}")
     bottom = ctx.y + ctx.h
     lines = []
     if show != "up":
-        lines.append((f"tải {rate(down)}", down, "net_down"))
+        lines.append((f"down {rate(down)}", down, "net_down"))
     if show != "down":
-        lines.append((f"gửi {rate(up)}", up, "net_up"))
+        lines.append((f"up {rate(up)}", up, "net_up"))
     muted = ctx.palette["muted"]
 
     if view == "history":
