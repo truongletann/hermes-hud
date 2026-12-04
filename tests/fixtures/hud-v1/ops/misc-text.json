@@ -8,6 +8,7 @@
 {"op": "text", "x": 12, "baseline": 160, "w": 215, "text": "Hôm nay 04/12/2026", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 12, "baseline": 186, "w": 215, "text": "21:47", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 12, "baseline": 212, "w": 215, "text": "dòng ba", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 242, "y": 122, "w": 115, "h": 115, "radius": 6, "fill": "#141B23"},
 {"op": "image", "x": 242, "y": 122, "w": 115, "h": 115, "asset": "6f888c6ebf3cac25258a0624f9693908d5fa053bfbc7486da3317dcbdd0d5e7e", "fit": "contain"},
 {"op": "rect", "x": 362, "y": 122, "w": 115, "h": 115, "radius": 6, "fill": "#141B23"},
 {"op": "text", "x": 372, "baseline": 184, "w": 95, "text": "—", "font": "mono", "size": 14, "color": "#8FA1B3", "align": "center", "tracking": 0, "fit": "ellipsis"}

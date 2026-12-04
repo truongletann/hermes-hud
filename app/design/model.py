@@ -156,7 +156,7 @@ def _theme(raw, errors: _Errors) -> dict:
     raw = _object(raw, {"background", "palette", "fonts", "card"}, "theme", errors)
     background = raw.get("background", {"kind": "color"})
     kind = background.get("kind") if isinstance(background, dict) else None
-    if kind in BACKGROUNDS:
+    if isinstance(kind, str) and kind in BACKGROUNDS:
         parsed = {"kind": kind, **_fields(background, BACKGROUNDS[kind], "theme.background", errors, ("kind",))}
     else:
         errors.add("theme.background", "schema")

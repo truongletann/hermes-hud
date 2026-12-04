@@ -73,6 +73,7 @@ def run(settings: Settings) -> int:
     Thread(target=watch_weather, args=(weather, state, renderer, stopping), name="hud-weather", daemon=True).start()
     psutil.cpu_percent()
     next_sample = 0.0
+    frame = None
     try:
         while not stop:
             if not api_thread.is_alive():
@@ -86,9 +87,12 @@ def run(settings: Settings) -> int:
                 state.update(telemetry=reading, history=history.view(), refresh=False)
                 next_sample = monotonic() + 2
             snapshot = state.snapshot()
-            frame = renderer.frame(snapshot)
-            state.report_health(last_render_at=timestamp())
-            pushed = screen.update(frame.image, frame.brightness, frame.power)
+            try:
+                frame = renderer.frame(snapshot)
+                state.report_health(last_render_at=timestamp())
+            except Exception:
+                log.exception("Render failed; keeping the last frame")
+            pushed = frame is not None and screen.update(frame.image, frame.brightness, frame.power)
             if pushed:
                 state.report_health(last_lcd_update_at=timestamp())
             state.report_health(

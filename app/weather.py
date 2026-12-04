@@ -22,7 +22,8 @@ class Weather:
 
     def refresh(self, places: list[dict]) -> None:
         """Fetch the places that are due. Errors keep the last value."""
-        wanted = {place_key(place): place for place in places[:MAX_PLACES]}
+        unique = {place_key(place): place for place in places}
+        wanted = dict(list(unique.items())[:MAX_PLACES])
         with self._lock:
             for store in (self._readings, self._due):
                 for key in [k for k in store if k not in wanted]:

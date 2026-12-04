@@ -12,6 +12,7 @@ log = logging.getLogger(__name__)
 SCALE = 4
 ELLIPSIS = "…"
 MAX_ASSET_PIXELS = 4096 * 4096
+MAX_SIDE = 960  # twice the screen; larger sources only cost memory
 
 
 class AssetStore:
@@ -20,26 +21,49 @@ class AssetStore:
     def __init__(self, directory: Path | None):
         self.directory = directory
         self._cache: dict[str, Image.Image] = {}
+        self._sized: dict[tuple, tuple] = {}
+        self._broken: dict[str, int] = {}  # sha -> mtime of the unreadable file
 
     def get(self, sha: str) -> Image.Image | None:
         if sha in self._cache:
             return self._cache[sha]
         if self.directory is None or len(sha) != 64 or not all(c in "0123456789abcdef" for c in sha):
             return None
+        path = self.directory / sha
         try:
-            with Image.open(self.directory / sha) as source:
+            modified = path.stat().st_mtime_ns
+            if self._broken.get(sha) == modified:
+                return None
+            with Image.open(path) as source:
                 if source.width * source.height > MAX_ASSET_PIXELS:
                     return None
                 picture = source.convert("RGBA")
+            picture.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
         except FileNotFoundError:
             return None
         except (OSError, ValueError, Image.DecompressionBombError):
             log.warning("Unreadable image asset %s", sha, exc_info=True)
+            try:
+                self._broken[sha] = path.stat().st_mtime_ns
+            except OSError:
+                pass
             return None
         if len(self._cache) >= 16:
             self._cache.pop(next(iter(self._cache)))
         self._cache[sha] = picture
         return picture
+
+    def sized(self, sha: str, size: tuple[int, int], fit: str):
+        """(picture scaled for the box, offset inside it) or None; scaled once."""
+        key = (sha, size, fit)
+        if key not in self._sized:
+            picture = self.get(sha)
+            if picture is None:
+                return None
+            if len(self._sized) >= 32:
+                self._sized.pop(next(iter(self._sized)))
+            self._sized[key] = _fitted(picture, size, fit)
+        return self._sized[key]
 
 
 def _shape(image: Image.Image, box: tuple[int, int, int, int], color: str, draw_fn) -> None:
@@ -138,15 +162,17 @@ def _dot(image, op, _assets) -> None:
 def _fitted(picture: Image.Image, size: tuple[int, int], fit: str) -> tuple[Image.Image, tuple[int, int]]:
     if fit == "cover":
         return ImageOps.fit(picture, size, method=Image.Resampling.LANCZOS), (0, 0)
-    scaled = ImageOps.contain(picture, size, method=Image.Resampling.LANCZOS)
+    ratio = min(size[0] / picture.width, size[1] / picture.height)
+    scaled = picture.resize((max(1, round(picture.width * ratio)), max(1, round(picture.height * ratio))),
+                            Image.Resampling.LANCZOS)
     return scaled, ((size[0] - scaled.width) // 2, (size[1] - scaled.height) // 2)
 
 
 def _image(image, op, assets) -> None:
-    picture = assets.get(op["asset"]) if assets else None
-    if picture is None:
+    found = assets.sized(op["asset"], (op["w"], op["h"]), op["fit"]) if assets else None
+    if found is None:
         return
-    scaled, (dx, dy) = _fitted(picture, (op["w"], op["h"]), op["fit"])
+    scaled, (dx, dy) = found
     image.paste(scaled, (op["x"] + dx, op["y"] + dy), scaled)
 
 
@@ -171,9 +197,9 @@ def _background(size: tuple[int, int], op: dict, assets) -> Image.Image:
     if kind == "color":
         return Image.new("RGB", size, op["color"])
     image = Image.new("RGB", size, "#000000")
-    picture = assets.get(op["asset"]) if assets else None
-    if picture is not None:
-        scaled, offset = _fitted(picture, size, op["fit"])
+    found = assets.sized(op["asset"], size, op["fit"]) if assets else None
+    if found is not None:
+        scaled, offset = found
         image.paste(scaled, offset, scaled)
         if op["dim"]:
             image = Image.blend(image, Image.new("RGB", size, "#000000"), op["dim"] / 100)
@@ -186,5 +212,8 @@ DRAW = {"rect": _rect, "text": _text, "arc": _arc, "poly": _poly, "dot": _dot, "
 def raster(ops: list[dict], size: tuple[int, int], assets: AssetStore | None = None) -> Image.Image:
     image = _background(size, ops[0], assets)
     for op in ops[1:]:
-        DRAW[op["op"]](image, op, assets)
+        try:
+            DRAW[op["op"]](image, op, assets)
+        except Exception:  # skip the op, keep the screen
+            log.exception("Could not draw a %s op", op.get("op"))
     return image

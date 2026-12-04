@@ -1,4 +1,5 @@
 """Hermes agent status; draws nothing on machines without Hermes."""
+from app.design.snapshot import one_line
 from app.design.widgets.common import Ctx, line_height, mix
 
 
@@ -8,7 +9,7 @@ def hermes(ctx: Ctx) -> None:
     report = ctx.snap.get("hermes")
     show = ctx.props["show"]
     state = report["state"] if report else "OFFLINE"
-    task = " ".join((report.get("task") or "").split()) if report else ""
+    task = one_line(report["task"]) if report else ""
     task = task or ("Không có việc đang chạy" if report else "Chờ nhịp đầu tiên của Hermes")
     stale = bool(report) and report["age_s"] > ctx.props["stale_s"]
     muted = ctx.palette["muted"]

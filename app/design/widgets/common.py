@@ -142,6 +142,9 @@ class Ctx:
              x: int | None = None, w: int | None = None, align: str = "left", tracking: int = 0) -> int:
         """Emit a line whose line box starts at `top`; returns its bottom."""
         font = font or self.text_font
+        room = self.rect[1] + self.rect[3] - top
+        while size > 6 and line_height(font, size) > room:  # never spill into the row below
+            size -= 1
         self.ops.append({"op": "text", "x": self.x if x is None else x, "baseline": top + ascent(font, size),
                          "w": self.w if w is None else w, "text": text, "font": font, "size": size,
                          "color": color or self.color(), "align": align, "tracking": tracking, "fit": "ellipsis"})

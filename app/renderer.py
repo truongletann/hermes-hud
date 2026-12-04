@@ -77,8 +77,9 @@ class Renderer:
             "history": state.history,
             "hermes": hermes,
             "has_hermes": state.has_hermes or hermes is not None,
-            "data": {key: {"value": entry["value"], "age_s": max(0, int(wall - entry.get("updated_at", wall)))}
-                     for key, entry in state.data.items()},
+            "data": {key: {"value": entry.get("value"), "age_s": max(0, int(wall - updated))
+                           if isinstance(updated := entry.get("updated_at"), (int, float)) else 0}
+                     for key, entry in state.data.items() if isinstance(entry, dict)},
             "weather": state.weather,
         }
 

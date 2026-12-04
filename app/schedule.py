@@ -16,7 +16,7 @@ def validate_schedule(raw, design: dict) -> list[dict]:
         return [{"path": "", "code": "schema"}]
     pages = {p["id"] for p in design["pages"]}
     default = raw.get("default_page")
-    if default is not None and default not in pages:
+    if default is not None and (not isinstance(default, str) or default not in pages):
         add("default_page", "id")
     if len(raw["rules"]) > MAX_RULES:
         add("rules", "too_many")
@@ -38,7 +38,8 @@ def validate_schedule(raw, design: dict) -> list[dict]:
         action = rule.get("action")
         if action not in ("page", "off"):
             add(f"{path}.action", "range")
-        if action == "page" and rule.get("page") not in pages:
+        page = rule.get("page")
+        if action == "page" and (not isinstance(page, str) or page not in pages):
             add(f"{path}.page", "id")
         brightness = rule.get("brightness")
         if brightness is not None and not (type(brightness) is int and 0 <= brightness <= 100):

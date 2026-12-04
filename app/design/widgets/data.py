@@ -1,6 +1,7 @@
 """Values pushed from the hub."""
 import re
 
+from app.design.snapshot import one_line
 from app.design.widgets.common import DASH, Ctx, fit_size, half_up
 
 NUMBER = re.compile(r"-?[0-9]{1,12}(\.[0-9]+)?")
@@ -21,7 +22,7 @@ def data(ctx: Ctx) -> None:
     entry = (ctx.snap.get("data") or {}).get(key) if key else None
     text, value, stale = DASH, None, False
     if entry:
-        text = " ".join(str(entry["value"]).split()) or DASH
+        text = one_line(entry["value"]) or DASH
         stale = entry["age_s"] > ctx.props["stale_min"] * 60
         if NUMBER.fullmatch(text):
             value = float(text)

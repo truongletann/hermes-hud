@@ -5,18 +5,23 @@ from app.design.widgets.common import DASH, Ctx, fit_size, half_up, line_height
 
 def image(ctx: Ctx) -> None:
     asset = ctx.props["asset"]
+    ctx.card()  # stays visible while the file is missing or broken
     if asset:
         left, top, width, height = ctx.rect
         ctx.ops.append({"op": "image", "x": left, "y": top, "w": width, "h": height, "asset": asset,
                         "fit": ctx.props["fit"]})
         return
-    ctx.card()
     ctx.text(ctx.y + (ctx.h - line_height(ctx.text_font, 14)) // 2, DASH, 14,
              color=ctx.palette["muted"], align="center")
 
 
+def _hundredths(value: float) -> str:
+    n = half_up(value * 100)
+    return f"{'-' if n < 0 else ''}{abs(n) // 100}.{abs(n) % 100:02d}"
+
+
 def place_key(place: dict) -> str:
-    return f"{place['lat']:.2f},{place['lon']:.2f}"
+    return f"{_hundredths(place['lat'])},{_hundredths(place['lon'])}"
 
 
 def weather(ctx: Ctx) -> None:
