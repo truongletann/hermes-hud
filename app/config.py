@@ -1,4 +1,6 @@
+import os
 from pathlib import Path
+import socket
 from typing import Literal
 
 from pydantic import Field, SecretStr, field_validator
@@ -8,7 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file_encoding="utf-8")
+
+    hermes_hud_home: Path = ROOT  # installed layout: /opt/hermes-hud
+    hub_url: str = "https://hud.core47.xyz"
+    hub_enabled: bool = True
+    device_name: str = Field(default_factory=lambda: socket.gethostname()[:32])
 
     serial_port: str = "AUTO"
     screen_revision: Literal["A", "B", "C"] = "A"
@@ -20,7 +27,7 @@ class Settings(BaseSettings):
     web_username: str = Field("admin", min_length=1, pattern=r"^[!-9;-~]+$")
     web_password: SecretStr = Field(min_length=16)
     heartbeat_timeout: int = Field(60, ge=1, le=86400)
-    theme_path: Path = ROOT / "data" / "theme.json"
+    theme_path: Path = Path("data/theme.json")
     rev_c_height: int = 800
     simulate: bool = False
 
@@ -39,3 +46,8 @@ class Settings(BaseSettings):
     def frame_size(self) -> tuple[int, int]:
         width, height = self.native_size
         return (height, width) if self.orientation == "LANDSCAPE" else (width, height)
+
+
+def load_settings() -> Settings:
+    """.env lives next to the data: the checkout, or HERMES_HUD_HOME when installed."""
+    return Settings(_env_file=Path(os.environ.get("HERMES_HUD_HOME") or ROOT) / ".env")

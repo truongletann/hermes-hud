@@ -1,7 +1,6 @@
 import logging
 import signal
 from datetime import datetime, timezone
-import socket
 from threading import Event, Thread
 from time import monotonic, time
 
@@ -9,13 +8,16 @@ import psutil
 import uvicorn
 from pydantic import ValidationError
 
+from app.agent_config import apply_config, local_design
 from app.api import create_api
-from app.config import ROOT, Settings
+from app.config import Settings, load_settings
 from app.design.fonts import font, font_path
+from app.design.raster import AssetStore
 from app.history import History
 from app.renderer import Renderer
 from app.screen_manager import ScreenManager
 from app.state import State
+from app.store import Store
 from app.telemetry import Collector
 from app.weather import Weather
 
@@ -45,9 +47,15 @@ def watch_weather(weather: Weather, state: State, renderer: Renderer, stop: Even
 
 def run(settings: Settings) -> int:
     font("mono", 12)
-    theme_path = ROOT / settings.theme_path
-    state = State(theme_path, settings.brightness, name=socket.gethostname())
-    renderer = Renderer(settings.orientation, settings.frame_size, settings.heartbeat_timeout)
+    theme_path = settings.hermes_hud_home / settings.theme_path
+    store = Store(settings.hermes_hud_home)
+    state = State(theme_path, settings.brightness, name=settings.device_name)
+    renderer = Renderer(settings.orientation, settings.frame_size, settings.heartbeat_timeout,
+                        AssetStore(store.assets_dir))
+    fallback = local_design(store, settings.orientation, theme_path)
+    apply_config(state, store.load_config()[1], fallback, settings.device_name)
+    has_hermes = bool(store.read_json("flags.json", {}).get("has_hermes"))
+    state.update(data=store.load_data()[1], has_hermes=has_hermes, refresh=False)
     collector, history, weather = Collector(), History(), Weather()
     screen = ScreenManager(settings)
     stop = False
@@ -87,6 +95,9 @@ def run(settings: Settings) -> int:
                 state.update(telemetry=reading, history=history.view(), refresh=False)
                 next_sample = monotonic() + 2
             snapshot = state.snapshot()
+            if snapshot.has_hermes and not has_hermes:
+                has_hermes = True
+                store.write_json("flags.json", {"has_hermes": True})
             try:
                 frame = renderer.frame(snapshot)
                 state.report_health(last_render_at=timestamp())
@@ -113,7 +124,7 @@ def run(settings: Settings) -> int:
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     try:
-        settings = Settings()
+        settings = load_settings()
     except ValidationError as exc:
         for error in exc.errors(include_input=False, include_url=False, include_context=False):
             location = ".".join(str(field) for field in error["loc"]).upper()
