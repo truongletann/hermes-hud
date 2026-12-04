@@ -5,7 +5,9 @@ set -euo pipefail
 
 public_key() {
     cat <<'KEY'
-REPLACE_WITH_PUBLIC_KEY
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAue72DT7ro40H4E/ndgximUDYRT0igQ3x2538RDvgQNc=
+-----END PUBLIC KEY-----
 KEY
 }
 
