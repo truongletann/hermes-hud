@@ -1,0 +1,343 @@
+{
+ "schedules": {
+  "empty": {
+   "default_page": "a",
+   "rules": []
+  },
+  "work": {
+   "default_page": "a",
+   "rules": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from": "08:00",
+     "to": "18:00",
+     "action": "page",
+     "page": "b",
+     "brightness": 70
+    }
+   ]
+  },
+  "overlap": {
+   "default_page": "a",
+   "rules": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": "12:00",
+     "to": "13:00",
+     "action": "off"
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": "08:00",
+     "to": "18:00",
+     "action": "page",
+     "page": "b"
+    }
+   ]
+  },
+  "night": {
+   "default_page": "a",
+   "rules": [
+    {
+     "days": [
+      6
+     ],
+     "from": "22:00",
+     "to": "06:00",
+     "action": "off"
+    },
+    {
+     "days": [
+      4
+     ],
+     "from": "23:00",
+     "to": "01:00",
+     "action": "page",
+     "page": "n",
+     "brightness": 5
+    }
+   ]
+  },
+  "dst": {
+   "default_page": "a",
+   "rules": [
+    {
+     "days": [
+      6
+     ],
+     "from": "02:00",
+     "to": "03:00",
+     "action": "off"
+    },
+    {
+     "days": [
+      6
+     ],
+     "from": "03:00",
+     "to": "04:00",
+     "action": "page",
+     "page": "b",
+     "brightness": 0
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "schedule": "empty",
+   "local": "2026-12-07T10:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "work",
+   "local": "2026-12-07T07:59",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "work",
+   "local": "2026-12-07T08:00",
+   "expect": {
+    "mode": "page",
+    "page": "b",
+    "brightness": 70
+   }
+  },
+  {
+   "schedule": "work",
+   "local": "2026-12-07T17:59",
+   "expect": {
+    "mode": "page",
+    "page": "b",
+    "brightness": 70
+   }
+  },
+  {
+   "schedule": "work",
+   "local": "2026-12-07T18:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "work",
+   "local": "2026-12-12T10:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "overlap",
+   "local": "2026-12-07T12:30",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "overlap",
+   "local": "2026-12-07T13:00",
+   "expect": {
+    "mode": "page",
+    "page": "b"
+   }
+  },
+  {
+   "schedule": "overlap",
+   "local": "2026-12-07T07:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-06T21:59",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-06T22:00",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-06T23:59",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-07T00:00",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-07T02:00",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-07T05:59",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-07T06:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-07T22:30",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-06T02:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-11T23:30",
+   "expect": {
+    "mode": "page",
+    "page": "n",
+    "brightness": 5
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-12T00:59",
+   "expect": {
+    "mode": "page",
+    "page": "n",
+    "brightness": 5
+   }
+  },
+  {
+   "schedule": "night",
+   "local": "2026-12-12T01:00",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "night",
+   "utc": "2026-12-06T15:00:00",
+   "tz": "Asia/Ho_Chi_Minh",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "night",
+   "utc": "2026-12-06T14:59:00",
+   "tz": "Asia/Ho_Chi_Minh",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "work",
+   "utc": "2026-12-07T01:00:00",
+   "tz": "Asia/Ho_Chi_Minh",
+   "expect": {
+    "mode": "page",
+    "page": "b",
+    "brightness": 70
+   }
+  },
+  {
+   "schedule": "work",
+   "utc": "2026-12-07T01:00:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "dst",
+   "utc": "2027-03-28T00:59:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "rotate"
+   }
+  },
+  {
+   "schedule": "dst",
+   "utc": "2027-03-28T01:00:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "page",
+    "page": "b",
+    "brightness": 0
+   }
+  },
+  {
+   "schedule": "dst",
+   "utc": "2027-10-31T00:30:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "dst",
+   "utc": "2027-10-31T01:30:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "off"
+   }
+  },
+  {
+   "schedule": "dst",
+   "utc": "2027-10-31T02:30:00",
+   "tz": "Europe/Berlin",
+   "expect": {
+    "mode": "page",
+    "page": "b",
+    "brightness": 0
+   }
+  }
+ ]
+}

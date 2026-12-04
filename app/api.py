@@ -10,7 +10,7 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from starlette.staticfiles import StaticFiles
 
 from app.config import ROOT, Settings
-from app.renderer import Dashboard
+from app.renderer import Renderer
 from app.state import AgentUpdate, ScreenControl, Snapshot, State, Theme
 
 log = logging.getLogger(__name__)
@@ -21,7 +21,7 @@ def screen_status(snapshot: Snapshot) -> dict:
     return {"brightness": snapshot.brightness, "power": snapshot.power}
 
 
-def create_api(settings: Settings, state: State, dashboard: Dashboard) -> FastAPI:
+def create_api(settings: Settings, state: State, renderer: Renderer) -> FastAPI:
     api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     api.mount("/settings/assets", StaticFiles(directory=WEB_ROOT / "assets"), name="settings-assets")
     basic = HTTPBasic(auto_error=False)
@@ -88,8 +88,8 @@ def create_api(settings: Settings, state: State, dashboard: Dashboard) -> FastAP
         return {
             "theme": state.snapshot().theme,
             "defaults": Theme(),
-            "width": dashboard.frame_size[0],
-            "height": dashboard.frame_size[1],
+            "width": renderer.frame_size[0],
+            "height": renderer.frame_size[1],
         }
 
     @api.put("/settings/theme", dependencies=[Depends(web_auth), Depends(settings_write)])
@@ -103,7 +103,7 @@ def create_api(settings: Settings, state: State, dashboard: Dashboard) -> FastAP
 
     @api.post("/settings/preview", dependencies=[Depends(web_auth), Depends(settings_write)])
     def preview(theme: Theme):
-        frame = dashboard.render(replace(state.snapshot(), theme=theme))
+        frame = renderer.frame(replace(state.snapshot(), theme=theme)).image
         image = BytesIO()
         frame.save(image, "PNG", compress_level=3)
         return Response(image.getvalue(), media_type="image/png")

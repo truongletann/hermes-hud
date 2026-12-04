@@ -1,4 +1,4 @@
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import logging
 import os
 from pathlib import Path
@@ -8,8 +8,6 @@ from time import monotonic
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
-
-from app.telemetry import Telemetry
 
 log = logging.getLogger(__name__)
 Panel = Literal["cpu", "ram", "disk", "hermes"]
@@ -58,16 +56,26 @@ class ScreenControl(BaseModel):
 
 @dataclass(frozen=True)
 class Snapshot:
-    telemetry: Telemetry
+    telemetry: dict
     theme: Theme
     agent: AgentUpdate | None
     agent_received: float | None
     brightness: int
     power: bool = True
+    name: str = ""
+    timezone: str | None = None
+    design: dict | None = None
+    overrides: dict = field(default_factory=dict)
+    schedule: dict | None = None
+    history: dict = field(default_factory=dict)
+    weather: dict = field(default_factory=dict)
+    data: dict = field(default_factory=dict)
+    has_hermes: bool = False
+    status: dict = field(default_factory=dict)
 
 
 class State:
-    def __init__(self, theme_path: Path, brightness: int):
+    def __init__(self, theme_path: Path, brightness: int, name: str = ""):
         self.theme_path = theme_path
         self.changed = Event()
         self._lock = Lock()
@@ -79,7 +87,7 @@ class State:
         except (ValueError, OSError):
             log.warning("Unable to load theme at %s, using defaults", theme_path, exc_info=True)
             theme = Theme()
-        self._snapshot = Snapshot(Telemetry(), theme, None, None, brightness)
+        self._snapshot = Snapshot({}, theme, None, None, brightness, name=name)
         self._health: dict = {}
 
     def snapshot(self) -> Snapshot:
@@ -104,7 +112,7 @@ class State:
 
     def receive(self, payload: AgentUpdate) -> None:
         with self._lock:
-            self._snapshot = replace(self._snapshot, agent=payload, agent_received=monotonic())
+            self._snapshot = replace(self._snapshot, agent=payload, agent_received=monotonic(), has_hermes=True)
         self.changed.set()
 
     def save_theme(self, theme: Theme) -> None:

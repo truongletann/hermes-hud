@@ -1,7 +1,8 @@
 import logging
 import signal
 from datetime import datetime, timezone
-from threading import Thread
+import socket
+from threading import Event, Thread
 from time import monotonic, time
 
 import psutil
@@ -10,10 +11,13 @@ from pydantic import ValidationError
 
 from app.api import create_api
 from app.config import ROOT, Settings
-from app.renderer import Dashboard, FONT_PATH, font
+from app.design.fonts import font, font_path
+from app.history import History
+from app.renderer import Renderer
 from app.screen_manager import ScreenManager
 from app.state import State
-from app.telemetry import collect
+from app.telemetry import Collector
+from app.weather import Weather
 
 log = logging.getLogger("hermes_hud")
 
@@ -22,11 +26,29 @@ def timestamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def weather_places(design: dict, overrides: dict) -> list[dict]:
+    return [overrides.get(f"{w['id']}.props.place", w["props"]["place"])
+            for page in design["pages"] for w in page["widgets"] if w["type"] == "weather"]
+
+
+def watch_weather(weather: Weather, state: State, renderer: Renderer, stop: Event) -> None:
+    """Network calls stay off the render loop."""
+    while not stop.is_set():
+        snapshot = state.snapshot()
+        try:
+            weather.refresh(weather_places(renderer.design(snapshot), snapshot.overrides))
+            state.update(weather=weather.view(), refresh=False)
+        except Exception:
+            log.exception("Weather refresh failed")
+        stop.wait(30)
+
+
 def run(settings: Settings) -> int:
-    font(12)
+    font("mono", 12)
     theme_path = ROOT / settings.theme_path
-    state = State(theme_path, settings.brightness)
-    dashboard = Dashboard(settings.orientation, settings.frame_size, settings.heartbeat_timeout)
+    state = State(theme_path, settings.brightness, name=socket.gethostname())
+    renderer = Renderer(settings.orientation, settings.frame_size, settings.heartbeat_timeout)
+    collector, history, weather = Collector(), History(), Weather()
     screen = ScreenManager(settings)
     stop = False
 
@@ -42,11 +64,13 @@ def run(settings: Settings) -> int:
         last_render_at=None, last_lcd_update_at=None, screen_error=None,
     )
     server = uvicorn.Server(uvicorn.Config(
-        create_api(settings, state, dashboard), host=settings.api_host, port=settings.api_port,
+        create_api(settings, state, renderer), host=settings.api_host, port=settings.api_port,
         timeout_graceful_shutdown=3, proxy_headers=False,
     ))
     api_thread = Thread(target=server.run, name="hermes-web", daemon=True)
     api_thread.start()
+    stopping = Event()
+    Thread(target=watch_weather, args=(weather, state, renderer, stopping), name="hud-weather", daemon=True).start()
     psutil.cpu_percent()
     next_sample = 0.0
     try:
@@ -57,12 +81,14 @@ def run(settings: Settings) -> int:
             state.changed.clear()
             now = monotonic()
             if now >= next_sample:
-                state.update(telemetry=collect(), refresh=False)
+                reading = collector.collect()
+                history.push(reading["sys"])
+                state.update(telemetry=reading, history=history.view(), refresh=False)
                 next_sample = monotonic() + 2
             snapshot = state.snapshot()
-            frame = dashboard.render(snapshot)
+            frame = renderer.frame(snapshot)
             state.report_health(last_render_at=timestamp())
-            pushed = screen.update(frame, snapshot.brightness, snapshot.power)
+            pushed = screen.update(frame.image, frame.brightness, frame.power)
             if pushed:
                 state.report_health(last_lcd_update_at=timestamp())
             state.report_health(
@@ -73,6 +99,7 @@ def run(settings: Settings) -> int:
                 delay = min(1.0 - time() % 1.0, next_sample - monotonic())
                 state.changed.wait(max(0, delay))
     finally:
+        stopping.set()
         server.should_exit = True
         screen.close()
         api_thread.join(timeout=5)
@@ -91,8 +118,8 @@ def main() -> int:
     try:
         return run(settings)
     except OSError as exc:
-        if not FONT_PATH.is_file():
-            log.error("Missing font. Run bash setup.sh to fetch the bundled assets.")
+        if not font_path("mono").is_file():
+            log.error("Missing fonts in assets/fonts. Reinstall the package.")
             return 2
         log.error("Application I/O error: %s", exc, exc_info=True)
         return 1

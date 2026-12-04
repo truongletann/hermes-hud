@@ -1,23 +1,16 @@
-from dataclasses import dataclass
+"""Machine readings in the shape of the contract's snapshot (C6 sys + vars)."""
+from datetime import datetime, timezone
 import ipaddress
+import json
 import socket
+from time import monotonic, time
 
 import psutil
 
-
-@dataclass(frozen=True)
-class Telemetry:
-    cpu: float = 0.0
-    temperature: float | None = None
-    ram_used: int = 0
-    ram_total: int = 0
-    ram_percent: float = 0.0
-    disk_used: int = 0
-    disk_total: int = 0
-    disk_percent: float = 0.0
-    lan_ip: str | None = None
-    tailscale_ip: str | None = None
-    has_tailscale: bool = False
+VIRTUAL = ("docker", "br-", "veth", "virbr", "lo")
+SKIP_FS = {"squashfs", "overlay", "tmpfs", "devtmpfs", "iso9660"}
+SKIP_MOUNTS = ("/snap", "/boot", "/run", "/var/lib/docker")
+MAX_DISKS, MAX_IFACES, MAX_BYTES = 8, 6, 2048
 
 
 def cpu_temperature() -> float | None:
@@ -39,7 +32,8 @@ def cpu_temperature() -> float | None:
     return None
 
 
-def network_addresses() -> tuple[str | None, str | None, bool]:
+def network_addresses() -> tuple[str | None, str | None, str | None]:
+    """(LAN address, Tailscale address, LAN interface name)."""
     interfaces = psutil.net_if_addrs()
     stats = psutil.net_if_stats()
     tailscale = None
@@ -58,35 +52,108 @@ def network_addresses() -> tuple[str | None, str | None, bool]:
                 virtual = name.startswith(("docker", "br-", "veth", "tun", "wg", "virbr"))
                 candidates.append((virtual, name, addr.address))
 
+    if not candidates:
+        return None, tailscale, None
     primary = None
-    if candidates:
+    try:
+        # A UDP connect selects an interface via the routing table without sending traffic.
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
+            route.connect(("1.1.1.1", 53))
+            primary = route.getsockname()[0]
+    except OSError:
+        pass
+    choices = sorted(candidates)
+    chosen = next((c for c in choices if c[2] == primary and not c[0]), choices[0])
+    return chosen[2], tailscale, chosen[1]
+
+
+def disks() -> dict:
+    mounts = ["/"]
+    try:
+        for part in psutil.disk_partitions(all=False):
+            if part.fstype not in SKIP_FS and not part.mountpoint.startswith(SKIP_MOUNTS) and part.mountpoint not in mounts:
+                mounts.append(part.mountpoint)
+    except OSError:
+        pass
+    result = {}
+    for mount in mounts[:MAX_DISKS]:
         try:
-            # A UDP connect selects an interface via the routing table without sending traffic.
-            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
-                route.connect(("1.1.1.1", 53))
-                primary = route.getsockname()[0]
+            usage = psutil.disk_usage(mount)
         except OSError:
-            pass
-        choices = sorted(candidates)
-        if primary not in {choice[2] for choice in choices if not choice[0]}:
-            primary = choices[0][2]
-    return primary, tailscale, "tailscale0" in interfaces
+            continue
+        if usage.total:
+            result[mount] = [usage.used, usage.total]
+    return result
 
 
-def collect() -> Telemetry:
-    ram = psutil.virtual_memory()
-    disk = psutil.disk_usage("/")
-    lan, tailscale, has_tailscale = network_addresses()
-    return Telemetry(
-        cpu=psutil.cpu_percent(),
-        temperature=cpu_temperature(),
-        ram_used=ram.total - ram.available,
-        ram_total=ram.total,
-        ram_percent=ram.percent,
-        disk_used=disk.used,
-        disk_total=disk.total,
-        disk_percent=disk.percent,
-        lan_ip=lan,
-        tailscale_ip=tailscale,
-        has_tailscale=has_tailscale,
-    )
+class Collector:
+    """Keeps the previous network counters so rates can be computed."""
+
+    def __init__(self, clock=monotonic):
+        self._clock = clock
+        self._previous: tuple[float, dict] | None = None
+
+    def _rates(self, primary: str | None) -> dict:
+        """{iface: [up bytes/s, down bytes/s]}, the default-route interface first."""
+        now = self._clock()
+        counters = psutil.net_io_counters(pernic=True)
+        before, self._previous = self._previous, (now, counters)
+        names = [n for n in counters if not n.startswith(VIRTUAL)]
+        names.sort(key=lambda n: (n != primary, n != "tailscale0", n))
+        result = {}
+        for name in names[:MAX_IFACES]:
+            old = before[1].get(name) if before else None
+            elapsed = now - before[0] if before else 0
+            if old and elapsed > 0:
+                result[name] = [max(0, round((counters[name].bytes_sent - old.bytes_sent) / elapsed)),
+                                max(0, round((counters[name].bytes_recv - old.bytes_recv) / elapsed))]
+            else:
+                result[name] = [0, 0]
+        return result
+
+    def collect(self) -> dict:
+        ram = psutil.virtual_memory()
+        lan, tailscale, primary = network_addresses()
+        return {
+            "sys": {
+                "cpu": psutil.cpu_percent(),
+                "temp": cpu_temperature(),
+                "ram": [ram.total - ram.available, ram.total],
+                "disks": disks(),
+                "net": self._rates(primary),
+                "uptime_s": max(0, int(time() - psutil.boot_time())),
+            },
+            "vars": {"ip_lan": lan, "ip_tailscale": tailscale, "hostname": socket.gethostname()},
+        }
+
+
+def _used(design: dict, kind: str, prop: str) -> list[str]:
+    return [w["props"][prop] for page in design["pages"] for w in page["widgets"] if w["type"] == kind]
+
+
+def telemetry_payload(sys: dict, hermes: dict | None, weather: dict, design: dict, page: str, screen_on: bool) -> dict:
+    """The compact reading sent to the hub while it is watching (C8, at most 2 KB)."""
+    all_disks, all_nets = sys.get("disks") or {}, sys.get("net") or {}
+    mounts = [m for m in dict.fromkeys(["/", *_used(design, "disk", "mount")]) if m in all_disks]
+    names = [n for n in dict.fromkeys([*list(all_nets)[:1], *_used(design, "net", "iface")]) if n in all_nets]
+
+    def build(mount_limit, name_limit, task_limit, place_limit):
+        return {
+            "cpu": round(sys.get("cpu") or 0, 1),
+            "temp": None if sys.get("temp") is None else round(sys["temp"], 1),
+            "ram": sys.get("ram"),
+            "disks": {m: all_disks[m] for m in mounts[:mount_limit]},
+            "net": {n: all_nets[n] for n in names[:name_limit]},
+            "uptime_s": sys.get("uptime_s"),
+            "hermes": None if hermes is None else {**hermes, "task": hermes.get("task", "")[:task_limit]},
+            "weather": dict(list(weather.items())[:place_limit]),
+            "page": page,
+            "screen": "on" if screen_on else "off",
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+
+    for limits in ((8, 6, 200, 4), (4, 3, 120, 4), (2, 2, 80, 2), (1, 1, 40, 0)):
+        payload = build(*limits)
+        if len(json.dumps(payload, ensure_ascii=False).encode()) <= MAX_BYTES:
+            break
+    return payload

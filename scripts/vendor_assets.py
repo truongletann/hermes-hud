@@ -1,10 +1,9 @@
-"""Download only the pinned upstream LCD modules, notices, and font."""
+"""Download only the pinned upstream LCD modules and notices (fonts: vendor_fonts.py)."""
 from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 DRIVER = "https://raw.githubusercontent.com/mathoudebine/turing-smart-screen-python/36ebc0a87729d7142bde2d3147e6fad5414bd75f"
-FONT = "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/19371302b95d218af43299bce79ddbddd0bc364d"
 MODULES = (
     "lcd_comm.py", "lcd_comm_rev_a.py", "lcd_comm_rev_b.py",
     "lcd_comm_rev_c.py", "lcd_simulated.py", "serialize.py", "color.py",
@@ -40,8 +39,6 @@ def main() -> None:
         for name in MODULES
     }
     files[ROOT / "LICENSE"] = fetch(f"{DRIVER}/LICENSE")
-    files[ROOT / "assets" / "JetBrainsMono-Regular.ttf"] = fetch(f"{FONT}/fonts/ttf/JetBrainsMono-Regular.ttf")
-    files[ROOT / "assets" / "OFL-JetBrainsMono.txt"] = fetch(f"{FONT}/OFL.txt")
     for path, content in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
