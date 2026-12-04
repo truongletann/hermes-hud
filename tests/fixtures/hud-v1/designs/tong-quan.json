@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "Tổng quan",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 1,
+     "y": 1,
+     "w": 8,
+     "h": 1,
+     "style": {
+      "card": false,
+      "size": 13
+     },
+     "props": {
+      "content": "{ten_may}"
+     }
+    },
+    {
+     "id": "ip",
+     "type": "text",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 1,
+     "style": {
+      "card": false,
+      "color": "#8FA1B3",
+      "size": 11
+     },
+     "props": {
+      "content": "{ip_lan}",
+      "align": "right"
+     }
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "x": 1,
+     "y": 2,
+     "w": 7,
+     "h": 3,
+     "style": {
+      "card": false
+     },
+     "props": {
+      "date": "long"
+     }
+    },
+    {
+     "id": "cpu",
+     "type": "cpu",
+     "x": 8,
+     "y": 2,
+     "w": 5,
+     "h": 3,
+     "style": {
+      "warn_at": 90
+     },
+     "props": {
+      "view": "history"
+     }
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 1,
+     "y": 5,
+     "w": 4,
+     "h": 2,
+     "style": {
+      "warn_at": 90
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "disk",
+     "type": "disk",
+     "x": 5,
+     "y": 5,
+     "w": 4,
+     "h": 2,
+     "style": {
+      "warn_at": 85
+     }
+    },
+    {
+     "id": "net",
+     "type": "net",
+     "x": 9,
+     "y": 5,
+     "w": 4,
+     "h": 2
+    },
+    {
+     "id": "hermes",
+     "type": "hermes",
+     "x": 1,
+     "y": 7,
+     "w": 12,
+     "h": 2
+    }
+   ]
+  }
+ ]
+}

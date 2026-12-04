@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "Hệ thống",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 1,
+     "y": 1,
+     "w": 7,
+     "h": 1,
+     "style": {
+      "card": false,
+      "size": 13
+     },
+     "props": {
+      "content": "{ten_may}"
+     }
+    },
+    {
+     "id": "uptime",
+     "type": "uptime",
+     "x": 8,
+     "y": 1,
+     "w": 5,
+     "h": 1,
+     "style": {
+      "card": false,
+      "color": "#8FA1B3",
+      "size": 11
+     }
+    },
+    {
+     "id": "cpu",
+     "type": "cpu",
+     "x": 1,
+     "y": 2,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 90,
+      "size": 40
+     },
+     "props": {
+      "view": "history",
+      "show_temp": false
+     }
+    },
+    {
+     "id": "temp",
+     "type": "temp",
+     "x": 7,
+     "y": 2,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 75,
+      "size": 40
+     },
+     "props": {
+      "view": "history"
+     }
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 1,
+     "y": 6,
+     "w": 6,
+     "h": 2,
+     "style": {
+      "warn_at": 90
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "disk",
+     "type": "disk",
+     "x": 7,
+     "y": 6,
+     "w": 6,
+     "h": 2,
+     "style": {
+      "warn_at": 85
+     }
+    },
+    {
+     "id": "net",
+     "type": "net",
+     "x": 1,
+     "y": 8,
+     "w": 12,
+     "h": 1
+    }
+   ]
+  }
+ ]
+}

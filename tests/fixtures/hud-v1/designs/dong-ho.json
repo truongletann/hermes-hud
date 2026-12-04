@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "theme": {
+  "background": {
+   "kind": "color",
+   "color": "#000000"
+  }
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "Đồng hồ",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "clock",
+     "type": "clock",
+     "x": 1,
+     "y": 1,
+     "w": 12,
+     "h": 8,
+     "style": {
+      "card": false,
+      "color": "#F2A541",
+      "size": 96
+     },
+     "props": {
+      "seconds": false,
+      "date": "none"
+     }
+    }
+   ]
+  }
+ ]
+}

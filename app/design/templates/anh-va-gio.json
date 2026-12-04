@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "theme": {
+  "background": {
+   "kind": "gradient",
+   "from": "#3A2A1E",
+   "to": "#120D0A",
+   "angle": 160
+  },
+  "palette": {
+   "muted": "#E9CFA8"
+  }
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "Ảnh và giờ",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "weather",
+     "type": "weather",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "style": {
+      "card": false,
+      "color": "#E9CFA8"
+     }
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "x": 1,
+     "y": 6,
+     "w": 8,
+     "h": 3,
+     "style": {
+      "card": false,
+      "size": 54
+     },
+     "props": {
+      "seconds": false,
+      "date": "long"
+     }
+    }
+   ]
+  }
+ ]
+}
