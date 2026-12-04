@@ -72,10 +72,10 @@ def duration(seconds) -> str:
     minutes = int(seconds) // 60
     days, hours, minutes = minutes // 1440, minutes // 60 % 24, minutes % 60
     if days:
-        return f"{days} ngày {hours} giờ"
+        return f"{days}d {hours}h"
     if hours:
-        return f"{hours} giờ {minutes} phút"
-    return f"{minutes} phút"
+        return f"{hours}h {minutes}m"
+    return f"{minutes}m"
 
 
 @dataclass

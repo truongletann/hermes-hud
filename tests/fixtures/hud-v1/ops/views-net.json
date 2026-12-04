@@ -19,8 +19,8 @@
 {"op": "text", "x": 332, "baseline": 100, "w": 135, "text": "NETWORK wlan9", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 332, "baseline": 118, "w": 135, "text": "down —", "font": "mono-bold", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 332, "baseline": 136, "w": 135, "text": "up —", "font": "mono-bold", "size": 13, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
-{"op": "text", "x": 6, "baseline": 223, "w": 227, "text": "uptime 12 ngày 4 giờ", "font": "mono", "size": 11, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 6, "baseline": 223, "w": 227, "text": "uptime 12d 4h", "font": "mono", "size": 11, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "rect", "x": 242, "y": 202, "w": 235, "h": 75, "radius": 6, "fill": "#141B23"},
-{"op": "text", "x": 252, "baseline": 220, "w": 215, "text": "HOẠT ĐỘNG", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
-{"op": "text", "x": 252, "baseline": 253, "w": 215, "text": "12 ngày 4 giờ", "font": "mono-bold", "size": 27, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
+{"op": "text", "x": 252, "baseline": 220, "w": 215, "text": "UPTIME", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 252, "baseline": 254, "w": 215, "text": "12d 4h", "font": "mono-bold", "size": 28, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
 ]

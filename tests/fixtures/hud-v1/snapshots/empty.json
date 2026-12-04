@@ -9,6 +9,7 @@
  "sys": {
   "cpu": 0,
   "cores": 4,
+  "freq": 2900,
   "temp": null,
   "ram": [
    0,

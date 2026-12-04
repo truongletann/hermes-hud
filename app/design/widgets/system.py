@@ -1,5 +1,5 @@
 """cpu, temp, ram, disk, net, uptime."""
-from app.design.widgets.common import (DASH, Ctx, clamp, duration, fit_size, half_up, line_height, percent,
+from app.design.widgets.common import (DASH, Ctx, clamp, decimal, duration, fit_size, half_up, line_height, percent,
                                        rate, size_pair)
 
 
@@ -20,11 +20,14 @@ def _readings(ctx: Ctx):
         if ctx.props["show_temp"] and temp is not None:
             label += f" · {half_up(temp)} °C"
         value = sys.get("cpu")
-        cores = sys.get("cores")
-        return label, value, percent(value), f"{int(cores)} cores" if cores else "", history.get("cpu")
+        cores, freq = sys.get("cores"), sys.get("freq")
+        facts = [f"{int(cores)} cores"] if cores else []
+        if freq:
+            facts.append(f"{decimal(freq / 1000)} GHz")
+        return label, value, percent(value), " · ".join(facts), history.get("cpu")
     if kind == "temp":
         text = DASH if temp is None else f"{half_up(temp)}°"
-        return "NHIỆT ĐỘ", temp, text, "", history.get("temp")
+        return "TEMP", temp, text, "", history.get("temp")
     if kind == "ram":
         value, detail = _usage(sys.get("ram"))
         return "RAM", value, percent(value), detail, history.get("ram")
@@ -44,8 +47,10 @@ def _one_line(ctx: Ctx, text: str, color: str) -> None:
 def _aside(ctx: Ctx, label: str, detail: str) -> None:
     """A detail with no line of its own goes right of the caption, when both fit."""
     size = ctx.label_size
-    if detail and (len(label) + len(detail) + 1) * size * 6 // 10 <= ctx.w:
-        ctx.text(ctx.y, detail, size, color=ctx.palette["muted"], align="right")
+    for text in (detail, detail.split(" · ")[0]):  # the first fact alone when both are too wide
+        if text and (len(label) + len(text) + 1) * size * 6 // 10 <= ctx.w:
+            ctx.text(ctx.y, text, size, color=ctx.palette["muted"], align="right")
+            return
 
 
 def gauge(ctx: Ctx) -> None:
@@ -58,7 +63,7 @@ def gauge(ctx: Ctx) -> None:
     ctx.card()
     top = ctx.label(label)
     bottom = ctx.y + ctx.h
-    kind, shown = ctx.widget["type"], False
+    shown = False
     room = max(1, bottom - top)
     level = 0 if value is None else max(0, min(100, value))
     tone, ink = ctx.tone(value), ctx.tone(value, "accent")
@@ -82,9 +87,15 @@ def gauge(ctx: Ctx) -> None:
 
     if view == "history":
         size = ctx.style.get("size") or fit_size(len(text), ctx.w, room // 2 + 6, 12, 40)
-        plot = ctx.text(top, text, size, font=font, color=tone) + 2
+        plot = ctx.text(top, text, size, font=font, color=tone)
+        # The detail takes a line of its own only while the sparkline keeps 16 px.
+        under = detail and bottom - plot - line_height(ctx.text_font, 11) - 2 >= 16
+        if under:
+            plot = ctx.text(plot, detail, 11, color=ctx.palette["muted"])
+        plot += 2
         ctx.history(samples, ctx.props["history_s"] // 2, ctx.x, plot, ctx.w, bottom - plot, 100, ink)
-        _aside(ctx, label, detail)
+        if not under:
+            _aside(ctx, label, detail)
         return
 
     bar = view == "bar"
@@ -92,10 +103,10 @@ def gauge(ctx: Ctx) -> None:
     size = ctx.style.get("size") or fit_size(len(text), ctx.w, usable, 12, 40)
     limit = bottom - (8 if bar else 0)
     if not bar:
-        block = line_height(font, size) + (line_height(ctx.text_font, 11) if detail and kind != "cpu" else 0)
+        block = line_height(font, size) + (line_height(ctx.text_font, 11) if detail else 0)
         top += max(0, (limit - top - block) // 2)
     below = ctx.text(top, text, size, font=font, color=tone)
-    if detail and kind != "cpu" and below + line_height(ctx.text_font, 11) <= limit:
+    if detail and below + line_height(ctx.text_font, 11) <= limit:
         ctx.text(below, detail, 11, color=ctx.palette["muted"])
         shown = True
     if bar:
@@ -153,6 +164,6 @@ def uptime(ctx: Ctx) -> None:
         _one_line(ctx, f"uptime {text}", ctx.tone(seconds))
         return
     ctx.card()
-    top = ctx.label("HOẠT ĐỘNG")
+    top = ctx.label("UPTIME")
     size = ctx.style.get("size") or fit_size(len(text), ctx.w, ctx.y + ctx.h - top, 11, 28)
     ctx.text(top, text, size, font=ctx.numbers_font, color=ctx.tone(seconds))

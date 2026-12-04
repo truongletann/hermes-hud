@@ -74,7 +74,7 @@ def test_data_text_and_timezone():
 def test_formatting_helpers():
     assert decimal(3.14) == "3,1" and decimal(16.0) == "16" and decimal(412.3) == "412"
     assert rate(999) == "999 B/s" and rate(310_000) == "310 KB/s" and rate(999_600) == "1 MB/s"
-    assert duration(1_051_320) == "12 ngày 4 giờ" and duration(125) == "2 phút"
+    assert duration(1_051_320) == "12d 4h" and duration(125) == "2m" and duration(15_000) == "4h 10m"
     assert grouped("1234567.5") == "1.234.567,5" and grouped("-0.001") == "0"
     assert mix("#000000", "#FFFFFF", 50) == "#808080"
     snap = {"now": "2026-01-02T03:04:05", "vars": {}}
@@ -83,4 +83,10 @@ def test_formatting_helpers():
 
 def test_cpu_and_disk_show_cores_and_capacity_and_net_is_english():
     shown = texts("tong-quan-doc")
-    assert {"4 cores", "412/480 GB", "DISK /", "NETWORK", "down 2,4 MB/s", "up 310 KB/s"} <= set(shown)
+    assert {"4 cores · 2,9 GHz", "412/480 GB", "DISK /", "NETWORK", "down 2,4 MB/s", "up 310 KB/s"} <= set(shown)
+
+
+def test_temp_and_uptime_captions_are_english():
+    shown = {op["text"] for name in CASES for op in render_ops(CASES[name]) if op["op"] == "text"}
+    assert {"TEMP", "UPTIME"} <= shown
+    assert not {"NHIỆT ĐỘ", "HOẠT ĐỘNG"} & shown

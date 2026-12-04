@@ -30,7 +30,7 @@ def test_only_real_mounts(monkeypatch):
 
 def test_collect_shape():
     reading = telemetry.Collector().collect()
-    assert set(reading["sys"]) == {"cpu", "cores", "temp", "ram", "disks", "net", "uptime_s"}
+    assert set(reading["sys"]) == {"cpu", "cores", "freq", "temp", "ram", "disks", "net", "uptime_s"}
     assert set(reading["vars"]) == {"ip_lan", "ip_tailscale", "hostname"}
 
 

@@ -67,6 +67,15 @@ def network_addresses() -> tuple[str | None, str | None, str | None]:
     return chosen[2], tailscale, chosen[1]
 
 
+def cpu_mhz() -> int | None:
+    """Current clock, or None where the machine does not report it."""
+    try:
+        freq = psutil.cpu_freq()
+    except (OSError, NotImplementedError):
+        return None
+    return round(freq.current) if freq and freq.current else None
+
+
 def disks() -> dict:
     mounts = ["/"]
     try:
@@ -118,6 +127,7 @@ class Collector:
             "sys": {
                 "cpu": psutil.cpu_percent(),
                 "cores": psutil.cpu_count(logical=False) or psutil.cpu_count(),
+                "freq": cpu_mhz(),
                 "temp": cpu_temperature(),
                 "ram": [ram.total - ram.available, ram.total],
                 "disks": disks(),
@@ -142,6 +152,7 @@ def telemetry_payload(sys: dict, hermes: dict | None, weather: dict, design: dic
         return {
             "cpu": round(sys.get("cpu") or 0, 1),
             "cores": sys.get("cores"),
+            "freq": sys.get("freq"),
             "temp": None if sys.get("temp") is None else round(sys["temp"], 1),
             "ram": sys.get("ram"),
             "disks": {m: all_disks[m] for m in mounts[:mount_limit]},

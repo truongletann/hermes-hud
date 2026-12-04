@@ -83,7 +83,7 @@ def clean(snap: dict) -> dict:
         "now": _now(snap.get("now")),
         "tz": text(snap.get("tz"), 64),
         "vars": {key: text(names.get(key), 64) for key in ("ten_may", "ip_lan", "ip_tailscale", "hostname")},
-        "sys": {"cpu": number(sys.get("cpu")), "cores": number(sys.get("cores")), "temp": number(sys.get("temp")), "ram": pair(sys.get("ram")),
+        "sys": {"cpu": number(sys.get("cpu")), "cores": number(sys.get("cores")), "freq": number(sys.get("freq")), "temp": number(sys.get("temp")), "ram": pair(sys.get("ram")),
                 "disks": pairs(sys.get("disks")), "net": pairs(sys.get("net")), "uptime_s": number(sys.get("uptime_s"))},
         "history": {**{key: series(history.get(key)) for key in ("cpu", "temp", "ram")},
                     **{key: {name: series(items) for name, items in mapping(history.get(key)).items()}
