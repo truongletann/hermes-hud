@@ -1,0 +1,13 @@
+[
+{"op": "bg", "kind": "color", "color": "#0B1016"},
+{"op": "rect", "x": 2, "y": 2, "w": 235, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 66, "w": 215, "text": "21:47:32", "font": "mono-bold", "size": 44, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 94, "w": 215, "text": "Th 6, 04/12", "font": "mono", "size": 11, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 242, "y": 2, "w": 235, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 252, "baseline": 66, "w": 215, "text": "09:47 CH", "font": "mono-bold", "size": 44, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 252, "baseline": 94, "w": 215, "text": "Thứ Sáu · 04.12.2026", "font": "mono", "size": 11, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 122, "w": 475, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 205, "w": 455, "text": "15:47:32", "font": "mono-bold", "size": 74, "color": "#EEF3F7", "align": "center", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 242, "w": 115, "h": 35, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 266, "w": 95, "text": "21:47:32", "font": "mono-bold", "size": 19, "color": "#EEF3F7", "align": "center", "tracking": 0, "fit": "ellipsis"}
+]

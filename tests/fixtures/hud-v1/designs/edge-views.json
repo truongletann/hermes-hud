@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "pages": [
+  {
+   "id": "cpu",
+   "name": "cpu",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "cpu-number",
+     "type": "cpu",
+     "x": 1,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "number"
+     }
+    },
+    {
+     "id": "cpu-bar",
+     "type": "cpu",
+     "x": 7,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "cpu-ring",
+     "type": "cpu",
+     "x": 1,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "ring"
+     }
+    },
+    {
+     "id": "cpu-history",
+     "type": "cpu",
+     "x": 7,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "history"
+     }
+    }
+   ]
+  },
+  {
+   "id": "temp",
+   "name": "temp",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "temp-number",
+     "type": "temp",
+     "x": 1,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 70
+     },
+     "props": {
+      "view": "number"
+     }
+    },
+    {
+     "id": "temp-bar",
+     "type": "temp",
+     "x": 7,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 70
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "temp-ring",
+     "type": "temp",
+     "x": 1,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 70
+     },
+     "props": {
+      "view": "ring"
+     }
+    },
+    {
+     "id": "temp-history",
+     "type": "temp",
+     "x": 7,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 70
+     },
+     "props": {
+      "view": "history"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ram",
+   "name": "ram",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "ram-number",
+     "type": "ram",
+     "x": 1,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "number"
+     }
+    },
+    {
+     "id": "ram-bar",
+     "type": "ram",
+     "x": 7,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "ram-ring",
+     "type": "ram",
+     "x": 1,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "ring"
+     }
+    },
+    {
+     "id": "ram-history",
+     "type": "ram",
+     "x": 7,
+     "y": 5,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "history"
+     }
+    }
+   ]
+  },
+  {
+   "id": "disk",
+   "name": "disk",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "disk-n",
+     "type": "disk",
+     "x": 1,
+     "y": 1,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "view": "number"
+     }
+    },
+    {
+     "id": "disk-b",
+     "type": "disk",
+     "x": 5,
+     "y": 1,
+     "w": 4,
+     "h": 3,
+     "style": {
+      "warn_at": 80
+     },
+     "props": {
+      "view": "bar",
+      "mount": "/data"
+     }
+    },
+    {
+     "id": "disk-r",
+     "type": "disk",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "view": "ring"
+     }
+    },
+    {
+     "id": "disk-m",
+     "type": "disk",
+     "x": 1,
+     "y": 4,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "mount": "/missing"
+     }
+    },
+    {
+     "id": "cpu-s",
+     "type": "cpu",
+     "x": 5,
+     "y": 4,
+     "w": 2,
+     "h": 1,
+     "props": {
+      "view": "number"
+     }
+    },
+    {
+     "id": "ram-s",
+     "type": "ram",
+     "x": 7,
+     "y": 4,
+     "w": 3,
+     "h": 2,
+     "props": {
+      "view": "bar"
+     }
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": "net",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "net-n",
+     "type": "net",
+     "x": 1,
+     "y": 1,
+     "w": 4,
+     "h": 2
+    },
+    {
+     "id": "net-u",
+     "type": "net",
+     "x": 5,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "show": "up"
+     }
+    },
+    {
+     "id": "net-d",
+     "type": "net",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "show": "down",
+      "iface": "tailscale0"
+     }
+    },
+    {
+     "id": "net-h",
+     "type": "net",
+     "x": 1,
+     "y": 3,
+     "w": 8,
+     "h": 3,
+     "props": {
+      "view": "history"
+     }
+    },
+    {
+     "id": "net-m",
+     "type": "net",
+     "x": 9,
+     "y": 3,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "iface": "wlan9"
+     }
+    },
+    {
+     "id": "up-s",
+     "type": "uptime",
+     "x": 1,
+     "y": 6,
+     "w": 6,
+     "h": 1,
+     "style": {
+      "card": false
+     }
+    },
+    {
+     "id": "up-b",
+     "type": "uptime",
+     "x": 7,
+     "y": 6,
+     "w": 6,
+     "h": 2
+    }
+   ]
+  }
+ ]
+}

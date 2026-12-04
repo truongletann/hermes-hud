@@ -1,0 +1,299 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 5
+ },
+ "pages": [
+  {
+   "id": "clock",
+   "name": "clock",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "c1",
+     "type": "clock",
+     "x": 1,
+     "y": 1,
+     "w": 6,
+     "h": 3
+    },
+    {
+     "id": "c2",
+     "type": "clock",
+     "x": 7,
+     "y": 1,
+     "w": 6,
+     "h": 3,
+     "props": {
+      "h24": false,
+      "date": "long",
+      "seconds": false
+     }
+    },
+    {
+     "id": "c3",
+     "type": "clock",
+     "x": 1,
+     "y": 4,
+     "w": 12,
+     "h": 3,
+     "props": {
+      "date": "none",
+      "tz": "Europe/Berlin"
+     }
+    },
+    {
+     "id": "c4",
+     "type": "clock",
+     "x": 1,
+     "y": 7,
+     "w": 3,
+     "h": 1
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "name": "text",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "t1",
+     "type": "text",
+     "x": 1,
+     "y": 1,
+     "w": 12,
+     "h": 1,
+     "props": {
+      "content": "{ten_may} · {ip_tailscale} · {khong_co} {hostname}"
+     }
+    },
+    {
+     "id": "t2",
+     "type": "text",
+     "x": 1,
+     "y": 2,
+     "w": 12,
+     "h": 2,
+     "props": {
+      "content": "Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài ",
+      "align": "center",
+      "tracking": 3
+     }
+    },
+    {
+     "id": "t3",
+     "type": "text",
+     "x": 1,
+     "y": 4,
+     "w": 6,
+     "h": 3,
+     "style": {
+      "font": "serif",
+      "color": "#E9CFA8",
+      "size": 20
+     },
+     "props": {
+      "content": "Hôm nay {ngay}\n{gio}\ndòng ba\ndòng bốn",
+      "align": "right"
+     }
+    },
+    {
+     "id": "i1",
+     "type": "image",
+     "x": 7,
+     "y": 4,
+     "w": 3,
+     "h": 3,
+     "props": {
+      "asset": "abababababababababababababababababababababababababababababababab",
+      "fit": "contain"
+     }
+    },
+    {
+     "id": "i2",
+     "type": "image",
+     "x": 10,
+     "y": 4,
+     "w": 3,
+     "h": 3
+    }
+   ]
+  },
+  {
+   "id": "wx",
+   "name": "wx",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "w1",
+     "type": "weather",
+     "x": 1,
+     "y": 1,
+     "w": 4,
+     "h": 3
+    },
+    {
+     "id": "w2",
+     "type": "weather",
+     "x": 5,
+     "y": 1,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "units": "f"
+     }
+    },
+    {
+     "id": "w3",
+     "type": "weather",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "place": {
+       "lat": 0,
+       "lon": 0,
+       "label": "Đâu đó"
+      }
+     }
+    },
+    {
+     "id": "w4",
+     "type": "weather",
+     "x": 1,
+     "y": 4,
+     "w": 8,
+     "h": 1
+    }
+   ]
+  },
+  {
+   "id": "hermes",
+   "name": "hermes",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "h1",
+     "type": "hermes",
+     "x": 1,
+     "y": 1,
+     "w": 12,
+     "h": 2
+    },
+    {
+     "id": "h2",
+     "type": "hermes",
+     "x": 1,
+     "y": 3,
+     "w": 6,
+     "h": 2,
+     "props": {
+      "show": "status"
+     }
+    },
+    {
+     "id": "h3",
+     "type": "hermes",
+     "x": 7,
+     "y": 3,
+     "w": 6,
+     "h": 2,
+     "props": {
+      "show": "task"
+     }
+    },
+    {
+     "id": "h4",
+     "type": "hermes",
+     "x": 1,
+     "y": 5,
+     "w": 12,
+     "h": 3,
+     "props": {
+      "stale_s": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "data",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "d1",
+     "type": "data",
+     "x": 1,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "style": {
+      "warn_at": 10
+     },
+     "props": {
+      "key": "email",
+      "format": "number",
+      "label": "Thư mới"
+     }
+    },
+    {
+     "id": "d2",
+     "type": "data",
+     "x": 5,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "key": "pct",
+      "format": "percent"
+     }
+    },
+    {
+     "id": "d3",
+     "type": "data",
+     "x": 9,
+     "y": 1,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "key": "note"
+     }
+    },
+    {
+     "id": "d4",
+     "type": "data",
+     "x": 1,
+     "y": 3,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "key": "old",
+      "stale_min": 1
+     }
+    },
+    {
+     "id": "d5",
+     "type": "data",
+     "x": 5,
+     "y": 3,
+     "w": 4,
+     "h": 2,
+     "props": {
+      "key": "none"
+     }
+    },
+    {
+     "id": "d6",
+     "type": "data",
+     "x": 9,
+     "y": 3,
+     "w": 4,
+     "h": 2
+    }
+   ]
+  }
+ ]
+}

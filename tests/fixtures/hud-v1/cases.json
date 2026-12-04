@@ -1,0 +1,199 @@
+[
+ {
+  "name": "tong-quan",
+  "design": "tong-quan",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "tong-quan-doc",
+  "design": "tong-quan-doc",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "he-thong",
+  "design": "he-thong",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "dong-ho",
+  "design": "dong-ho",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "anh-va-gio",
+  "design": "anh-va-gio",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "tong-quan-hot",
+  "design": "tong-quan",
+  "page": "main",
+  "snapshot": "hot",
+  "overrides": {}
+ },
+ {
+  "name": "tong-quan-empty",
+  "design": "tong-quan",
+  "page": "main",
+  "snapshot": "empty",
+  "overrides": {}
+ },
+ {
+  "name": "tong-quan-no-hermes",
+  "design": "tong-quan",
+  "page": "main",
+  "snapshot": "no-hermes",
+  "overrides": {}
+ },
+ {
+  "name": "overrides",
+  "design": "tong-quan",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {
+   "net.hidden": true,
+   "title.props.content": "Ghi đè {gio}",
+   "title.style.color": "#F2A541",
+   "clock.style.font": "display",
+   "theme.palette.accent": "#F2A541",
+   "theme.fonts.text": "inter",
+   "gone.hidden": true
+  }
+ },
+ {
+  "name": "views-cpu",
+  "design": "edge-views",
+  "page": "cpu",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "views-temp",
+  "design": "edge-views",
+  "page": "temp",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "views-ram",
+  "design": "edge-views",
+  "page": "ram",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "views-disk",
+  "design": "edge-views",
+  "page": "disk",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "views-net",
+  "design": "edge-views",
+  "page": "net",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "views-cpu-hot",
+  "design": "edge-views",
+  "page": "cpu",
+  "snapshot": "hot",
+  "overrides": {}
+ },
+ {
+  "name": "views-net-empty",
+  "design": "edge-views",
+  "page": "net",
+  "snapshot": "empty",
+  "overrides": {}
+ },
+ {
+  "name": "misc-clock",
+  "design": "edge-misc",
+  "page": "clock",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "misc-text",
+  "design": "edge-misc",
+  "page": "text",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "misc-wx",
+  "design": "edge-misc",
+  "page": "wx",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "misc-hermes",
+  "design": "edge-misc",
+  "page": "hermes",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "misc-data",
+  "design": "edge-misc",
+  "page": "data",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "misc-hermes-hot",
+  "design": "edge-misc",
+  "page": "hermes",
+  "snapshot": "hot",
+  "overrides": {}
+ },
+ {
+  "name": "misc-hermes-none",
+  "design": "edge-misc",
+  "page": "hermes",
+  "snapshot": "empty",
+  "overrides": {}
+ },
+ {
+  "name": "misc-wx-empty",
+  "design": "edge-misc",
+  "page": "wx",
+  "snapshot": "empty",
+  "overrides": {}
+ },
+ {
+  "name": "theme",
+  "design": "edge-theme",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "image-bg",
+  "design": "edge-image-bg",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ },
+ {
+  "name": "portrait",
+  "design": "edge-portrait",
+  "page": "main",
+  "snapshot": "base",
+  "overrides": {}
+ }
+]

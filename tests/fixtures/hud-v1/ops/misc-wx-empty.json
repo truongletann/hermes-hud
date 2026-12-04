@@ -1,0 +1,14 @@
+[
+{"op": "bg", "kind": "color", "color": "#0B1016"},
+{"op": "rect", "x": 2, "y": 2, "w": 155, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 20, "w": 135, "text": "Hà Nội", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 70, "w": 135, "text": "—", "font": "mono-bold", "size": 44, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 162, "y": 2, "w": 155, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 172, "baseline": 20, "w": 135, "text": "Hà Nội", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 172, "baseline": 70, "w": 135, "text": "—", "font": "mono-bold", "size": 44, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 322, "y": 2, "w": 155, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 332, "baseline": 20, "w": 135, "text": "Đâu đó", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 332, "baseline": 70, "w": 135, "text": "—", "font": "mono-bold", "size": 44, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 122, "w": 315, "h": 35, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 144, "w": 295, "text": "Hà Nội —", "font": "mono", "size": 13, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]

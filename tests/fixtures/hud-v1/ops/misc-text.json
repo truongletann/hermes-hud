@@ -1,0 +1,14 @@
+[
+{"op": "bg", "kind": "color", "color": "#0B1016"},
+{"op": "rect", "x": 2, "y": 2, "w": 475, "h": 35, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 24, "w": 455, "text": "Phòng khách · 100.101.12.7 · {khong_co} n100", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 42, "w": 475, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 90, "w": 455, "text": "Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài Dài ", "font": "mono", "size": 28, "color": "#EEF3F7", "align": "center", "tracking": 3, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 122, "w": 235, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 160, "w": 215, "text": "Hôm nay 04/12/2026", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 186, "w": 215, "text": "21:47", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 212, "w": 215, "text": "dòng ba", "font": "serif", "size": 20, "color": "#E9CFA8", "align": "right", "tracking": 0, "fit": "ellipsis"},
+{"op": "image", "x": 242, "y": 122, "w": 115, "h": 115, "asset": "abababababababababababababababababababababababababababababababab", "fit": "contain"},
+{"op": "rect", "x": 362, "y": 122, "w": 115, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 372, "baseline": 184, "w": 95, "text": "—", "font": "mono", "size": 14, "color": "#8FA1B3", "align": "center", "tracking": 0, "fit": "ellipsis"}
+]

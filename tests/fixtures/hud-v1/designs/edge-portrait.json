@@ -1,0 +1,76 @@
+{
+ "schema": 1,
+ "orientation": "portrait",
+ "grid": {
+  "gap": 5
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "main",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 1,
+     "y": 1,
+     "w": 8,
+     "h": 1,
+     "style": {
+      "card": false
+     },
+     "props": {
+      "content": "{ten_may}"
+     }
+    },
+    {
+     "id": "cpu",
+     "type": "cpu",
+     "x": 1,
+     "y": 2,
+     "w": 8,
+     "h": 4
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 1,
+     "y": 6,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "view": "history"
+     }
+    },
+    {
+     "id": "disk",
+     "type": "disk",
+     "x": 5,
+     "y": 6,
+     "w": 4,
+     "h": 3,
+     "props": {
+      "view": "ring"
+     }
+    },
+    {
+     "id": "net",
+     "type": "net",
+     "x": 1,
+     "y": 9,
+     "w": 8,
+     "h": 2
+    },
+    {
+     "id": "hermes",
+     "type": "hermes",
+     "x": 1,
+     "y": 11,
+     "w": 8,
+     "h": 2
+    }
+   ]
+  }
+ ]
+}

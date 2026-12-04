@@ -1,0 +1,8 @@
+[
+{"op": "bg", "kind": "gradient", "from": "#3A2A1E", "to": "#120D0A", "angle": 160},
+{"op": "text", "x": 326, "baseline": 16, "w": 147, "text": "Hà Nội", "font": "mono", "size": 10, "color": "#E9CFA8", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 326, "baseline": 49, "w": 147, "text": "19°", "font": "mono-bold", "size": 27, "color": "#E9CFA8", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 326, "baseline": 68, "w": 147, "text": "mưa phùn", "font": "mono", "size": 11, "color": "#E9CFA8", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 6, "baseline": 269, "w": 307, "text": "21:47", "font": "mono-bold", "size": 54, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 6, "baseline": 300, "w": 307, "text": "Thứ Sáu · 04.12.2026", "font": "mono", "size": 11, "color": "#E9CFA8", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]

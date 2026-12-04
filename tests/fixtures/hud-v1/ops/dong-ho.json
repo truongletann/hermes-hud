@@ -1,0 +1,4 @@
+[
+{"op": "bg", "kind": "color", "color": "#000000"},
+{"op": "text", "x": 6, "baseline": 194, "w": 467, "text": "21:47", "font": "mono-bold", "size": 96, "color": "#F2A541", "align": "center", "tracking": 0, "fit": "ellipsis"}
+]

@@ -1,0 +1,20 @@
+[
+{"op": "bg", "kind": "color", "color": "#0B1016"},
+{"op": "rect", "x": 2, "y": 2, "w": 475, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 20, "w": 455, "text": "HERMES", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 413, "y": 8, "w": 54, "h": 16, "radius": 4, "fill": "#4FD1C5"},
+{"op": "text", "x": 413, "baseline": 20, "w": 54, "text": "RUNNING", "font": "mono", "size": 10, "color": "#0C1F1E", "align": "center", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 40, "w": 455, "text": "Đang tóm tắt 14 email sáng nay", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 82, "w": 235, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 100, "w": 215, "text": "HERMES", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "dot", "x": 17, "y": 121, "r": 5, "color": "#4FD1C5"},
+{"op": "text", "x": 30, "baseline": 129, "w": 197, "text": "RUNNING", "font": "mono-bold", "size": 24, "color": "#4FD1C5", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 242, "y": 82, "w": 235, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 252, "baseline": 100, "w": 215, "text": "HERMES", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 252, "baseline": 118, "w": 215, "text": "Đang tóm tắt 14 email sáng nay", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 162, "w": 475, "h": 115, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 180, "w": 455, "text": "HERMES", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 413, "y": 168, "w": 54, "h": 16, "radius": 4, "fill": "#4FD1C5"},
+{"op": "text", "x": 413, "baseline": 180, "w": 54, "text": "RUNNING", "font": "mono", "size": 10, "color": "#0C1F1E", "align": "center", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 201, "w": 455, "text": "Đang tóm tắt 14 email sáng nay", "font": "mono", "size": 14, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]

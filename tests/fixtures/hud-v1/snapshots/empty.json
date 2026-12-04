@@ -1,0 +1,25 @@
+{
+ "now": "2026-12-05T06:05:09",
+ "vars": {
+  "ten_may": "Máy mới",
+  "ip_lan": null,
+  "ip_tailscale": null,
+  "hostname": "pc"
+ },
+ "sys": {
+  "cpu": 0,
+  "temp": null,
+  "ram": [
+   0,
+   0
+  ],
+  "disks": {},
+  "net": {},
+  "uptime_s": 125
+ },
+ "history": {},
+ "hermes": null,
+ "has_hermes": true,
+ "data": {},
+ "weather": {}
+}

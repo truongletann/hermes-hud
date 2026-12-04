@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 0
+ },
+ "theme": {
+  "background": {
+   "kind": "image",
+   "asset": "abababababababababababababababababababababababababababababababab",
+   "fit": "cover",
+   "dim": 50
+  },
+  "card": {
+   "fill": false
+  }
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "main",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "c",
+     "type": "clock",
+     "x": 1,
+     "y": 5,
+     "w": 8,
+     "h": 4,
+     "props": {
+      "date": "long"
+     }
+    }
+   ]
+  }
+ ]
+}

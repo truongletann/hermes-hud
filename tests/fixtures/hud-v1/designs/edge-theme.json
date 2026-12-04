@@ -1,0 +1,87 @@
+{
+ "schema": 1,
+ "orientation": "landscape",
+ "grid": {
+  "gap": 10
+ },
+ "theme": {
+  "background": {
+   "kind": "gradient",
+   "from": "#102030",
+   "to": "#302010",
+   "angle": 135
+  },
+  "palette": {
+   "accent": "#F2A541"
+  },
+  "fonts": {
+   "text": "sans",
+   "numbers": "sans-bold"
+  },
+  "card": {
+   "fill": true,
+   "radius": 16,
+   "border": 2
+  }
+ },
+ "pages": [
+  {
+   "id": "main",
+   "name": "main",
+   "rotate_s": 20,
+   "widgets": [
+    {
+     "id": "cpu",
+     "type": "cpu",
+     "x": 1,
+     "y": 1,
+     "w": 6,
+     "h": 4
+    },
+    {
+     "id": "ram",
+     "type": "ram",
+     "x": 7,
+     "y": 1,
+     "w": 6,
+     "h": 4,
+     "style": {
+      "card": false,
+      "color": "#FFFFFF",
+      "font": "display"
+     },
+     "props": {
+      "view": "bar"
+     }
+    },
+    {
+     "id": "t",
+     "type": "text",
+     "x": 1,
+     "y": 5,
+     "w": 12,
+     "h": 2,
+     "style": {
+      "font": "inter-bold"
+     },
+     "props": {
+      "content": "Viền và nền chuyển"
+     }
+    },
+    {
+     "id": "u",
+     "type": "uptime",
+     "x": 1,
+     "y": 7,
+     "w": 12,
+     "h": 2,
+     "style": {
+      "font": "inter",
+      "size": 30,
+      "warn_at": 10
+     }
+    }
+   ]
+  }
+ ]
+}

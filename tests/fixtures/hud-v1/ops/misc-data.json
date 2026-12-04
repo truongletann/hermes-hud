@@ -1,0 +1,21 @@
+[
+{"op": "bg", "kind": "color", "color": "#0B1016"},
+{"op": "rect", "x": 2, "y": 2, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 20, "w": 135, "text": "Thư mới", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 59, "w": 135, "text": "14", "font": "mono-bold", "size": 33, "color": "#FF8A80", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 162, "y": 2, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 172, "baseline": 20, "w": 135, "text": "PCT", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 172, "baseline": 59, "w": 135, "text": "73,5%", "font": "mono-bold", "size": 33, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 322, "y": 2, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 332, "baseline": 20, "w": 135, "text": "NOTE", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 332, "baseline": 38, "w": 135, "text": "Họp lúc 9 giờ", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 2, "y": 82, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 12, "baseline": 100, "w": 135, "text": "OLD · cũ", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 118, "w": 135, "text": "42", "font": "mono", "size": 13, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 162, "y": 82, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 172, "baseline": 100, "w": 135, "text": "NONE", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 172, "baseline": 118, "w": 135, "text": "—", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 322, "y": 82, "w": 155, "h": 75, "radius": 6, "fill": "#141B23"},
+{"op": "text", "x": 332, "baseline": 100, "w": 135, "text": "DỮ LIỆU", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 332, "baseline": 118, "w": 135, "text": "—", "font": "mono", "size": 13, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]

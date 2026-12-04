@@ -1,0 +1,18 @@
+[
+{"op": "bg", "kind": "gradient", "from": "#102030", "to": "#302010", "angle": 135},
+{"op": "rect", "x": 5, "y": 5, "w": 230, "h": 150, "radius": 16, "fill": "#141B23", "stroke": "#4B5764", "stroke_w": 2},
+{"op": "text", "x": 15, "baseline": 25, "w": 210, "text": "CPU · 48 °C", "font": "sans", "size": 12, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "arc", "cx": 120, "cy": 88, "r": 58, "width": 11, "start_deg": 0, "sweep_deg": 360, "color": "#333D47"},
+{"op": "arc", "cx": 120, "cy": 88, "r": 58, "width": 11, "start_deg": 0, "sweep_deg": 84, "color": "#F2A541"},
+{"op": "text", "x": 62, "baseline": 99, "w": 116, "text": "23%", "font": "sans-bold", "size": 30, "color": "#EEF3F7", "align": "center", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 249, "baseline": 21, "w": 222, "text": "RAM", "font": "sans", "size": 12, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 249, "baseline": 63, "w": 222, "text": "41%", "font": "display", "size": 40, "color": "#FFFFFF", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 249, "baseline": 85, "w": 222, "text": "6,6/16 GB", "font": "sans", "size": 11, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 249, "y": 147, "w": 222, "h": 4, "radius": 2, "fill": "#333D47"},
+{"op": "rect", "x": 249, "y": 147, "w": 92, "h": 4, "radius": 2, "fill": "#FFFFFF"},
+{"op": "rect", "x": 5, "y": 165, "w": 470, "h": 70, "radius": 16, "fill": "#141B23", "stroke": "#4B5764", "stroke_w": 2},
+{"op": "text", "x": 15, "baseline": 209, "w": 450, "text": "Viền và nền chuyển", "font": "inter-bold", "size": 27, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "rect", "x": 5, "y": 245, "w": 470, "h": 70, "radius": 16, "fill": "#141B23", "stroke": "#4B5764", "stroke_w": 2},
+{"op": "text", "x": 15, "baseline": 263, "w": 450, "text": "HOẠT ĐỘNG", "font": "sans", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 15, "baseline": 297, "w": 450, "text": "12 ngày 4 giờ", "font": "inter", "size": 30, "color": "#FF8A80", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]

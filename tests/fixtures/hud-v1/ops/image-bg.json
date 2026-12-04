@@ -1,0 +1,5 @@
+[
+{"op": "bg", "kind": "image", "asset": "abababababababababababababababababababababababababababababababab", "fit": "cover", "dim": 50},
+{"op": "text", "x": 4, "baseline": 252, "w": 312, "text": "21:47:32", "font": "mono-bold", "size": 65, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 4, "baseline": 290, "w": 312, "text": "Thứ Sáu · 04.12.2026", "font": "mono", "size": 14, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"}
+]
