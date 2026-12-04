@@ -44,7 +44,7 @@ def test_health_and_status_keep_their_contract(tmp_path):
     t.state.report_health(status="ok", serial_port=None)
     assert t.client.get("/health").status_code == 401
     body = t.client.get("/health", headers={"X-API-Key": KEY}).json()
-    assert body == {"status": "ok", "serial_port": None, "version": "2.0.3"}
+    assert body == {"status": "ok", "serial_port": None, "version": "2.0.4"}
     sent = t.client.post("/api/status", headers={"X-API-Key": KEY},
                          json={"state": "RUNNING", "task": "x", "meta": {"vps": "CX33"}})
     assert (sent.status_code, sent.json()) == (202, {"accepted": True})

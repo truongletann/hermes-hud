@@ -3,7 +3,7 @@ import json
 import pytest
 
 from app.design.golden import FIXTURES, cases, design_of, render_ops
-from app.design.layout import expand_vars
+from app.design.layout import expand_vars, layout
 from app.design.model import SCREEN
 from app.design.widgets.common import decimal, duration, mix, rate
 from app.design.widgets.data import grouped
@@ -90,3 +90,18 @@ def test_temp_and_uptime_captions_are_english():
     shown = {op["text"] for name in CASES for op in render_ops(CASES[name]) if op["op"] == "text"}
     assert {"TEMP", "UPTIME"} <= shown
     assert not {"NHIỆT ĐỘ", "HOẠT ĐỘNG"} & shown
+
+
+def test_a_detail_beside_the_caption_keeps_a_clear_gap():
+    case = CASES["tong-quan-doc"]
+    design = design_of(case)
+    for widget in design["pages"][0]["widgets"]:
+        if widget["type"] == "cpu":
+            widget["w"], widget["h"] = 5, 2
+            widget["props"]["view"] = "bar"
+    design["pages"][0]["widgets"] = [w for w in design["pages"][0]["widgets"] if w["type"] == "cpu"]
+    snapshot = json.loads((FIXTURES / "snapshots" / "base.json").read_text(encoding="utf-8"))
+    ops = layout(design, design["pages"][0]["id"], snapshot, {})
+    label, detail = [op for op in ops if op["op"] == "text" and op["size"] == 10][:2]
+    gap = label["w"] - (len(label["text"]) + len(detail["text"])) * 6
+    assert label["text"].startswith("CPU") and gap >= 18, (label["text"], detail["text"], gap)

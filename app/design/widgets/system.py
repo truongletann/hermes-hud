@@ -47,8 +47,8 @@ def _one_line(ctx: Ctx, text: str, color: str) -> None:
 def _aside(ctx: Ctx, label: str, detail: str) -> None:
     """A detail with no line of its own goes right of the caption, when both fit."""
     size = ctx.label_size
-    for text in (detail, detail.split(" · ")[0]):  # the first fact alone when both are too wide
-        if text and (len(label) + len(text) + 1) * size * 6 // 10 <= ctx.w:
+    for text in (detail, detail.split(" · ")[0]):  # the first fact alone when both are too wide; 3 characters of air
+        if text and (len(label) + len(text) + 3) * size * 6 // 10 <= ctx.w:
             ctx.text(ctx.y, text, size, color=ctx.palette["muted"], align="right")
             return
 

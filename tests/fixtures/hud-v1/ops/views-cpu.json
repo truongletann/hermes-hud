@@ -15,7 +15,7 @@
 {"op": "arc", "cx": 119, "cy": 248, "r": 60, "width": 12, "start_deg": 0, "sweep_deg": 360, "color": "#333D47"},
 {"op": "arc", "cx": 119, "cy": 248, "r": 60, "width": 12, "start_deg": 0, "sweep_deg": 84, "color": "#4FD1C5"},
 {"op": "text", "x": 59, "baseline": 260, "w": 120, "text": "23%", "font": "mono-bold", "size": 31, "color": "#EEF3F7", "align": "center", "tracking": 0, "fit": "ellipsis"},
-{"op": "text", "x": 12, "baseline": 182, "w": 215, "text": "4 cores · 2,9 GHz", "font": "mono", "size": 12, "color": "#8FA1B3", "align": "right", "tracking": 0, "fit": "ellipsis"},
+{"op": "text", "x": 12, "baseline": 182, "w": 215, "text": "4 cores", "font": "mono", "size": 12, "color": "#8FA1B3", "align": "right", "tracking": 0, "fit": "ellipsis"},
 {"op": "rect", "x": 242, "y": 162, "w": 235, "h": 155, "radius": 6, "fill": "#141B23"},
 {"op": "text", "x": 252, "baseline": 182, "w": 215, "text": "CPU · 48 °C", "font": "mono", "size": 12, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
 {"op": "text", "x": 252, "baseline": 229, "w": 215, "text": "23%", "font": "mono-bold", "size": 40, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"},
