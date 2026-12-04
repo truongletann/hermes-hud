@@ -3,7 +3,8 @@ import json
 
 from app.config import ROOT
 from app.design.layout import layout
-from app.design.model import parse_design
+from app.design.model import SCREEN, parse_design
+from app.design.raster import AssetStore, raster
 
 FIXTURES = ROOT / "tests" / "fixtures" / "hud-v1"
 
@@ -22,3 +23,7 @@ def design_of(case: dict) -> dict:
 
 def render_ops(case: dict) -> list[dict]:
     return layout(design_of(case), case["page"], load(f"snapshots/{case['snapshot']}.json"), case["overrides"])
+
+
+def render_png(case: dict):
+    return raster(render_ops(case), SCREEN[design_of(case)["orientation"]], AssetStore(FIXTURES / "assets"))

@@ -32,9 +32,21 @@ def _readings(ctx: Ctx):
     return f"ĐĨA {mount}", value, percent(value), detail, None
 
 
+def _one_line(ctx: Ctx, text: str, color: str) -> None:
+    """One-row widgets: a single centred line, no caption."""
+    ctx.card()
+    size = ctx.style.get("size") or 11
+    top = ctx.y + (ctx.h - line_height(ctx.text_font, size)) // 2
+    ctx.text(top, text, size, color=color)
+
+
 def gauge(ctx: Ctx) -> None:
     label, value, text, detail, samples = _readings(ctx)
     view = ctx.props["view"]
+    if ctx.rect[3] <= 40:
+        name = label.split(" · ")[0]
+        _one_line(ctx, f"{name} {text}", ctx.tone(value))
+        return
     ctx.card()
     top = ctx.label(label)
     bottom = ctx.y + ctx.h
@@ -67,8 +79,11 @@ def gauge(ctx: Ctx) -> None:
     bar = view == "bar"
     usable = room - (8 if bar else 0)
     size = ctx.style.get("size") or fit_size(len(text), ctx.w, usable, 12, 40)
-    below = ctx.text(top, text, size, font=font, color=tone)
     limit = bottom - (8 if bar else 0)
+    if not bar:
+        block = line_height(font, size) + (line_height(ctx.text_font, 11) if detail else 0)
+        top += max(0, (limit - top - block) // 2)
+    below = ctx.text(top, text, size, font=font, color=tone)
     if detail and below + line_height(ctx.text_font, 11) <= limit:
         ctx.text(below, detail, 11, color=ctx.palette["muted"])
     if bar:
@@ -82,6 +97,10 @@ def net(ctx: Ctx) -> None:
     name = next(iter(nets), None) if iface == "auto" else iface
     up, down = nets.get(name) or (None, None)
     show, view = ctx.props["show"], ctx.props["view"]
+    if ctx.rect[3] <= 40:
+        parts = ([f"tải {rate(down)}"] if show != "up" else []) + ([f"gửi {rate(up)}"] if show != "down" else [])
+        _one_line(ctx, " · ".join(parts), ctx.tone(down if show != "up" else up))
+        return
     ctx.card()
     top = ctx.label("MẠNG" if iface == "auto" else f"MẠNG {iface}")
     bottom = ctx.y + ctx.h
@@ -116,12 +135,10 @@ def net(ctx: Ctx) -> None:
 def uptime(ctx: Ctx) -> None:
     seconds = ctx.snap.get("sys", {}).get("uptime_s")
     text = duration(seconds)
-    ctx.card()
     if ctx.rect[3] <= 40:
-        size = ctx.style.get("size") or 11
-        top = ctx.y + (ctx.h - line_height(ctx.text_font, size)) // 2
-        ctx.text(top, f"uptime {text}", size, color=ctx.tone(seconds))
+        _one_line(ctx, f"uptime {text}", ctx.tone(seconds))
         return
+    ctx.card()
     top = ctx.label("HOẠT ĐỘNG")
     size = ctx.style.get("size") or fit_size(len(text), ctx.w, ctx.y + ctx.h - top, 11, 28)
     ctx.text(top, text, size, font=ctx.numbers_font, color=ctx.tone(seconds))

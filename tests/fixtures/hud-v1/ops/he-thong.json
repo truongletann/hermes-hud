@@ -21,6 +21,5 @@
 {"op": "rect", "x": 252, "y": 265, "w": 215, "h": 4, "radius": 2, "fill": "#333D47"},
 {"op": "rect", "x": 252, "y": 265, "w": 185, "h": 4, "radius": 2, "fill": "#FF8A80"},
 {"op": "rect", "x": 2, "y": 282, "w": 475, "h": 35, "radius": 6, "fill": "#141B23"},
-{"op": "text", "x": 12, "baseline": 294, "w": 455, "text": "MẠNG", "font": "mono", "size": 10, "color": "#8FA1B3", "align": "left", "tracking": 0, "fit": "ellipsis"},
-{"op": "text", "x": 12, "baseline": 311, "w": 455, "text": "tải 2,4 MB/s", "font": "mono-bold", "size": 12, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
+{"op": "text", "x": 12, "baseline": 303, "w": 455, "text": "tải 2,4 MB/s · gửi 310 KB/s", "font": "mono", "size": 11, "color": "#EEF3F7", "align": "left", "tracking": 0, "fit": "ellipsis"}
 ]
