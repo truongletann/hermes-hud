@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for a signed Hermes HUD update request
+
+[Path]
+PathExists=/opt/hermes-hud/data/update/request.json
+Unit=hermes-hud-update.service
+
+[Install]
+WantedBy=multi-user.target

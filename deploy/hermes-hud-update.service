@@ -1,0 +1,7 @@
+[Unit]
+Description=Install a signed Hermes HUD update
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/hermes-hud/apply-update.sh
+TimeoutStartSec=900

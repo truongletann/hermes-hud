@@ -1,5 +1,5 @@
 [Unit]
-Description=Hermes HUD USB dashboard and webhook
+Description=Hermes HUD USB screen
 Wants=network-online.target
 After=network-online.target tailscaled.service
 
@@ -7,11 +7,12 @@ After=network-online.target tailscaled.service
 Type=simple
 User=hermes-hud
 SupplementaryGroups=dialout
-WorkingDirectory=/opt/hermes-hud
-ExecStart="/opt/hermes-hud/.venv/bin/python" -u main.py
+WorkingDirectory=/opt/hermes-hud/current
+Environment=HERMES_HUD_HOME=/opt/hermes-hud
+ExecStart="/opt/hermes-hud/current/.venv/bin/python" -u main.py
 UMask=0077
 NoNewPrivileges=true
-Restart=on-failure
+Restart=always
 RestartSec=5
 TimeoutStopSec=20
 
