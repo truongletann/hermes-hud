@@ -15,7 +15,7 @@
   <main class="shell">
     <header class="intro">
       <h1>Cài đặt màn hình</h1>
-      <p>Chỉnh giao diện Turzx trên N100 và xem trước thay đổi.</p>
+      <p>Xem màn đang chạy và chỉnh những phần cơ bản trên máy này.</p>
     </header>
     <div class="layout">
       <section class="panel monitor" aria-labelledby="preview-title">
@@ -40,26 +40,32 @@
           <p class="notice" id="screen-message" role="status" hidden></p>
         </fieldset>
       </section>
-      <form class="panel controls" id="editor">
-        <fieldset id="appearance" disabled>
-          <legend>Kiểu hiển thị</legend>
-          <div class="colors">
-            <label class="color">Màu nền <input type="color" id="background"></label>
-            <label class="color">Màu nhấn <input type="color" id="accent"></label>
+      <div class="side">
+        <section class="panel controls" id="hub" hidden aria-labelledby="hub-title">
+          <h2 id="hub-title">Hub</h2>
+          <p class="hub-text" id="hub-text"></p>
+          <p class="code" id="hub-code" hidden></p>
+          <div class="actions"><button id="pair" type="button" hidden>Ghép với hub</button></div>
+        </section>
+        <form class="panel controls" id="editor" hidden>
+          <fieldset id="appearance">
+            <legend>Giao diện</legend>
+            <label class="field" for="title">Tiêu đề
+              <input type="text" id="title" maxlength="200" placeholder="{ten_may}" autocomplete="off">
+            </label>
+            <div class="colors" id="colors"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Khối hiển thị</legend>
+            <ul class="order" id="blocks"></ul>
+          </fieldset>
+          <div class="actions">
+            <button id="reset" type="button">Khôi phục mặc định</button>
+            <button id="save" type="submit" disabled>Lưu giao diện</button>
           </div>
-          <label class="scale" for="font-scale">Cỡ chữ <output id="scale-value" for="font-scale"></output></label>
-          <input type="range" min="85" max="120" step="1" id="font-scale">
-        </fieldset>
-        <fieldset id="layout-controls" disabled>
-          <legend>Bố cục</legend>
-          <ol class="order" id="blocks"></ol>
-        </fieldset>
-        <div class="actions">
-          <button id="reset" type="button" disabled>Khôi phục mặc định</button>
-          <button id="save" type="submit" disabled>Lưu giao diện</button>
-        </div>
-        <p class="notice" id="status" role="status"></p>
-      </form>
+          <p class="notice" id="status" role="status"></p>
+        </form>
+      </div>
     </div>
   </main>
 </body>

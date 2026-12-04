@@ -76,3 +76,11 @@ button:hover:not(:disabled) { filter: brightness(1.15); }
   .stage img { max-height: 40vh; }
   .controls, .panel-title, .screen-controls { padding-inline: 12px; }
 }
+.side { display: grid; gap: 16px; min-width: 0; }
+.side [hidden], .controls[hidden], button[hidden] { display: none; }
+.hub-text { margin-top: 6px; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.hub-text a { color: var(--accent); }
+.code { margin: 14px 0 4px; font: 700 2rem ui-monospace, monospace; letter-spacing: .1em; color: var(--accent); }
+#hub .actions:has(button:not([hidden])) { margin-top: 12px; }
+.field { display: grid; gap: 6px; margin-bottom: 12px; font-size: .88rem; }
+input[type=text] { min-height: 44px; width: 100%; padding: 0 10px; font: inherit; color: inherit; background: #0f1721; border: 1px solid var(--line); border-radius: 8px; }

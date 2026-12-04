@@ -8,7 +8,7 @@ import psutil
 import uvicorn
 from pydantic import ValidationError
 
-from app.agent_config import apply_config, local_design
+from app.agent_config import LocalDesign, apply_config
 from app.api import create_api
 from app.config import Settings, load_settings
 from app.design.fonts import font, font_path
@@ -53,11 +53,12 @@ def run(settings: Settings) -> int:
     font("mono", 12)
     theme_path = settings.hermes_hud_home / settings.theme_path
     store = Store(settings.hermes_hud_home)
-    state = State(theme_path, settings.brightness, name=settings.device_name)
+    state = State(settings.brightness, name=settings.device_name)
     renderer = Renderer(settings.orientation, settings.frame_size, settings.heartbeat_timeout,
                         AssetStore(store.assets_dir))
-    fallback = local_design(store, settings.orientation, theme_path)
-    apply_config(state, store.load_config()[1], fallback, settings.device_name)
+    local = LocalDesign(store, settings.orientation, theme_path)
+    design, overrides = local.compose()
+    apply_config(state, store.load_config()[1], design, settings.device_name, overrides)
     has_hermes = bool(store.read_json("flags.json", {}).get("has_hermes"))
     state.update(data=store.load_data()[1], has_hermes=has_hermes, refresh=False)
     collector, history, weather = Collector(), History(), Weather()
@@ -72,8 +73,14 @@ def run(settings: Settings) -> int:
         return telemetry_payload(layout_input["sys"], layout_input["hermes"], snapshot.weather,
                                  renderer.design(snapshot), shown["page"], shown["on"])
 
-    sync = SyncLoop(settings, store, state, reading, commands, client, updater, fallback_design=lambda: fallback)
+    sync = SyncLoop(settings, store, state, reading, commands, client, updater, fallback_design=lambda: local.compose()[0])
     commands.on_reload = sync.reload_config
+    server = uvicorn.Server(uvicorn.Config(
+        create_api(settings, state, renderer, local, sync), host=settings.api_host, port=settings.api_port,
+        timeout_graceful_shutdown=3, proxy_headers=False,
+    ))
+    api_thread = Thread(target=server.run, name="hermes-web", daemon=True)
+    api_thread.start()
     screen = ScreenManager(settings)
     stop = False
 
@@ -88,12 +95,6 @@ def run(settings: Settings) -> int:
         serial_port=None, screen_revision=settings.screen_revision, orientation=settings.orientation,
         last_render_at=None, last_lcd_update_at=None, screen_error=None,
     )
-    server = uvicorn.Server(uvicorn.Config(
-        create_api(settings, state, renderer), host=settings.api_host, port=settings.api_port,
-        timeout_graceful_shutdown=3, proxy_headers=False,
-    ))
-    api_thread = Thread(target=server.run, name="hermes-web", daemon=True)
-    api_thread.start()
     stopping = Event()
     Thread(target=watch_weather, args=(weather, state, renderer, stopping), name="hud-weather", daemon=True).start()
     Thread(target=sync.run, args=(stopping,), name="hud-sync", daemon=True).start()

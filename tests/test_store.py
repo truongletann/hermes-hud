@@ -34,7 +34,7 @@ def test_damaged_files_fall_back(tmp_path):
 
 
 def test_apply_config(tmp_path):
-    state = State(tmp_path / "theme.json", 45)
+    state = State(45)
     design = load_template("tong-quan")
     config = {"name": "Bàn", "timezone": "Europe/Berlin", "design": {"id": "d", "version": 2, "doc": design},
               "overrides": {"cpu.hidden": True, "cpu.x": 1},

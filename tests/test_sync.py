@@ -69,7 +69,7 @@ class FakeUpdater:
 
 def make(tmp_path, enabled=True):
     settings = SimpleNamespace(hub_enabled=enabled, orientation="LANDSCAPE", api_port=8765, device_name="host")
-    store, state = Store(tmp_path), State(tmp_path / "theme.json", 45)
+    store, state = Store(tmp_path), State(45)
     state.update(telemetry={"vars": {"ip_lan": "192.168.1.24"}})
     hub, commands, updater = FakeHub(), FakeCommands(), FakeUpdater()
     loop = SyncLoop(settings, store, state, lambda: {"cpu": 1}, commands, hub, updater, clock=lambda: 0.0)

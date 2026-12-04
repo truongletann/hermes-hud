@@ -38,7 +38,7 @@ def make(tmp_path, now=NOON):
                                                      serialization.PublicFormat.SubjectPublicKeyInfo))
     store = Store(tmp_path)
     client = Client()
-    updater = Updater(store, client, State(tmp_path / "theme.json", 45), current="2.0.0", public_key=public,
+    updater = Updater(store, client, State(45), current="2.0.0", public_key=public,
                       clock=lambda: now)
     return updater, client, store.data_dir / "update"
 

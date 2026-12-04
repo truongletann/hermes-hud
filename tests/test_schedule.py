@@ -69,7 +69,7 @@ def test_next_boundary():
 
 
 def test_renderer_follows_the_schedule(tmp_path):
-    state = State(tmp_path / "theme.json", 45)
+    state = State(45)
     renderer = Renderer("LANDSCAPE", (480, 320), 60)
     design = two_pages()
     rules = [{"days": [0], "from": "08:00", "to": "09:00", "action": "page", "page": "second", "brightness": 10},

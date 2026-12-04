@@ -1,15 +1,18 @@
 """Put stored (or newly received) configuration into the running State."""
+import copy
 import json
 import logging
 from pathlib import Path
 
 from app.design.model import DesignError, parse_design, validate_overrides
+from app.design.templates import default_design
 from app.legacy import legacy_theme_to_design
 from app.schedule import validate_schedule
 from app.state import State
 from app.store import Store
 
 log = logging.getLogger(__name__)
+SETTINGS = "local-settings.json"
 
 
 def local_design(store: Store, orientation: str, theme_path: Path) -> dict | None:
@@ -30,9 +33,41 @@ def local_design(store: Store, orientation: str, theme_path: Path) -> dict | Non
     return design
 
 
-def apply_config(state: State, config: dict | None, fallback: dict | None, device_name: str) -> None:
+class LocalDesign:
+    """What an unpaired machine shows: a base design plus the LAN page's choices."""
+
+    def __init__(self, store: Store, orientation: str, theme_path: Path):
+        self.store = store
+        self.base = local_design(store, orientation, theme_path) or default_design(orientation)
+
+    def settings(self) -> dict:
+        return self.store.read_json(SETTINGS, {})
+
+    def compose(self, settings: dict | None = None) -> tuple[dict, dict]:
+        """(design, overrides) for the saved or the given settings."""
+        settings = self.settings() if settings is None else settings
+        design = copy.deepcopy(self.base)
+        if background := settings.get("background"):
+            design["theme"]["background"] = {"kind": "color", "color": background}
+        overrides = {f"theme.palette.{key}": value for key, value in (settings.get("palette") or {}).items()}
+        if settings.get("title"):
+            overrides["title.props.content"] = settings["title"]
+        overrides.update({f"{ident}.hidden": True for ident in settings.get("hidden") or []})
+        invalid = {error["path"] for error in validate_overrides(design, overrides)}
+        return design, {k: v for k, v in overrides.items() if k not in invalid}
+
+    def save(self, settings: dict, state: State, device_name: str) -> None:
+        self.store.write_json(SETTINGS, settings)
+        self.store.delete("config.json")  # a design left over from the hub gives way
+        design, overrides = self.compose(settings)
+        apply_config(state, None, design, device_name, overrides)
+
+
+def apply_config(state: State, config: dict | None, fallback: dict | None, device_name: str,
+                 local_overrides: dict | None = None) -> None:
     """Apply a hub config (C8). Anything invalid keeps its safe default."""
-    config = config or {}
+    if config is None:
+        config = {"overrides": local_overrides or {}}
     design = fallback
     assigned = config.get("design")
     if isinstance(assigned, dict):

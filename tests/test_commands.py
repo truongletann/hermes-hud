@@ -42,7 +42,7 @@ class Updater:
 
 
 def make(tmp_path):
-    store, state = Store(tmp_path), State(tmp_path / "theme.json", 45)
+    store, state = Store(tmp_path), State(45)
     store.write_token("tok")
     renderer = Renderer("LANDSCAPE", (480, 320), 60)
     client, updater, reloads = Client(), Updater(), []
