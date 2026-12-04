@@ -111,5 +111,8 @@ class Renderer:
         choice = self.choose(state, design, now, tick)
         page = choice["page"]
         brightness = state.brightness if choice["brightness"] is None else choice["brightness"]
-        return Frame(self.render(state, design, page, now, tick), state.power and choice["mode"] != "off",
-                     brightness, page)
+        power = choice["mode"] != "off"
+        override = state.screen_override
+        if override and (override["until"] is None or now < override["until"]):
+            power = override["power"]
+        return Frame(self.render(state, design, page, now, tick), state.power and power, brightness, page)

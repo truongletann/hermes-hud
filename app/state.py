@@ -72,6 +72,7 @@ class Snapshot:
     data: dict = field(default_factory=dict)
     has_hermes: bool = False
     status: dict = field(default_factory=dict)
+    screen_override: dict | None = None  # {power, until}: screen_on/off_now
 
 
 class State:

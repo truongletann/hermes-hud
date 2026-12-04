@@ -13,12 +13,16 @@ from app.api import create_api
 from app.config import Settings, load_settings
 from app.design.fonts import font, font_path
 from app.design.raster import AssetStore
+from app.hub.client import HubClient
+from app.hub.commands import EXIT_RESTART, Commands
+from app.hub.sync import SyncLoop
+from app.hub.updater import Updater
 from app.history import History
-from app.renderer import Renderer
+from app.renderer import Renderer, local_now
 from app.screen_manager import ScreenManager
 from app.state import State
 from app.store import Store
-from app.telemetry import Collector
+from app.telemetry import Collector, telemetry_payload
 from app.weather import Weather
 
 log = logging.getLogger("hermes_hud")
@@ -57,6 +61,19 @@ def run(settings: Settings) -> int:
     has_hermes = bool(store.read_json("flags.json", {}).get("has_hermes"))
     state.update(data=store.load_data()[1], has_hermes=has_hermes, refresh=False)
     collector, history, weather = Collector(), History(), Weather()
+    client = HubClient(settings.hub_url)
+    updater = Updater(store, client, state, clock=lambda: local_now(state.snapshot().timezone))
+    commands = Commands(store, state, renderer, client, updater)
+    shown = {"page": "", "on": True}
+
+    def reading() -> dict:
+        snapshot = state.snapshot()
+        layout_input = renderer.snapshot(snapshot)
+        return telemetry_payload(layout_input["sys"], layout_input["hermes"], snapshot.weather,
+                                 renderer.design(snapshot), shown["page"], shown["on"])
+
+    sync = SyncLoop(settings, store, state, reading, commands, client, updater, fallback_design=lambda: fallback)
+    commands.on_reload = sync.reload_config
     screen = ScreenManager(settings)
     stop = False
 
@@ -79,6 +96,7 @@ def run(settings: Settings) -> int:
     api_thread.start()
     stopping = Event()
     Thread(target=watch_weather, args=(weather, state, renderer, stopping), name="hud-weather", daemon=True).start()
+    Thread(target=sync.run, args=(stopping,), name="hud-sync", daemon=True).start()
     psutil.cpu_percent()
     next_sample = 0.0
     frame = None
@@ -99,7 +117,11 @@ def run(settings: Settings) -> int:
                 has_hermes = True
                 store.write_json("flags.json", {"has_hermes": True})
             try:
+                installing = updater.installing()
+                if installing != snapshot.status.get("updating"):
+                    snapshot = state.update(status={**snapshot.status, "updating": installing}, refresh=False)
                 frame = renderer.frame(snapshot)
+                shown.update(page=frame.page, on=frame.power)
                 state.report_health(last_render_at=timestamp())
             except Exception:
                 log.exception("Render failed; keeping the last frame")
@@ -110,11 +132,15 @@ def run(settings: Settings) -> int:
                 status=("simulated" if settings.simulate else "ok" if screen.connected else "waiting_for_screen"),
                 serial_port=screen.port, screen_error=screen.error,
             )
+            if commands.restart_requested.is_set():
+                log.info("Restart requested by the hub")
+                return EXIT_RESTART
             if not stop:
                 delay = min(1.0 - time() % 1.0, next_sample - monotonic())
                 state.changed.wait(max(0, delay))
     finally:
         stopping.set()
+        sync.wake.set()
         server.should_exit = True
         screen.close()
         api_thread.join(timeout=5)
