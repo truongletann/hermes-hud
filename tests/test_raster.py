@@ -59,3 +59,24 @@ def test_updating_replaces_the_screen():
     drawn = overlay(Image.new("RGB", (480, 320), "#FF0000"), {"updating": "2.0.1"})
     assert drawn.getpixel((0, 0)) == (11, 16, 22)
     assert drawn.getbbox() == (0, 0, 480, 320)
+
+
+@pytest.mark.parametrize("pos_y,expected", [(0, (255, 0, 0, 255)), (100, (0, 0, 255, 255))])
+def test_cover_picture_can_be_moved_inside_its_box(pos_y, expected):
+    from PIL import Image
+
+    from app.design.raster import _fitted
+
+    tall = Image.new("RGBA", (10, 40), (255, 0, 0, 255))
+    tall.paste((0, 0, 255, 255), (0, 20, 10, 40))
+    shown, offset = _fitted(tall, (10, 10), "cover", (50, pos_y))
+    assert offset == (0, 0) and shown.getpixel((5, 5)) == expected
+
+
+def test_contain_picture_position_and_layout_op():
+    from PIL import Image
+
+    from app.design.raster import _fitted
+
+    _, offset = _fitted(Image.new("RGBA", (10, 10)), (30, 10), "contain", (100, 50))
+    assert offset == (20, 0)

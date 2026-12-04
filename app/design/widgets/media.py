@@ -8,8 +8,11 @@ def image(ctx: Ctx) -> None:
     ctx.card()  # stays visible while the file is missing or broken
     if asset:
         left, top, width, height = ctx.rect
-        ctx.ops.append({"op": "image", "x": left, "y": top, "w": width, "h": height, "asset": asset,
-                        "fit": ctx.props["fit"]})
+        op = {"op": "image", "x": left, "y": top, "w": width, "h": height, "asset": asset, "fit": ctx.props["fit"]}
+        pos = [ctx.props["pos_x"], ctx.props["pos_y"]]
+        if pos != [50, 50]:  # which part shows, like CSS object-position
+            op["pos"] = pos
+        ctx.ops.append(op)
         return
     ctx.text(ctx.y + (ctx.h - line_height(ctx.text_font, 14)) // 2, DASH, 14,
              color=ctx.palette["muted"], align="center")

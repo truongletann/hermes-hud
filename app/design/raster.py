@@ -53,16 +53,16 @@ class AssetStore:
         self._cache[sha] = picture
         return picture
 
-    def sized(self, sha: str, size: tuple[int, int], fit: str):
+    def sized(self, sha: str, size: tuple[int, int], fit: str, pos: tuple[int, int] = (50, 50)):
         """(picture scaled for the box, offset inside it) or None; scaled once."""
-        key = (sha, size, fit)
+        key = (sha, size, fit, pos)
         if key not in self._sized:
             picture = self.get(sha)
             if picture is None:
                 return None
             if len(self._sized) >= 32:
                 self._sized.pop(next(iter(self._sized)))
-            self._sized[key] = _fitted(picture, size, fit)
+            self._sized[key] = _fitted(picture, size, fit, pos)
         return self._sized[key]
 
 
@@ -159,17 +159,20 @@ def _dot(image, op, _assets) -> None:
            lambda d: d.ellipse((0, 0, 2 * r * SCALE - 1, 2 * r * SCALE - 1), fill=255))
 
 
-def _fitted(picture: Image.Image, size: tuple[int, int], fit: str) -> tuple[Image.Image, tuple[int, int]]:
+def _fitted(picture: Image.Image, size: tuple[int, int], fit: str,
+            pos: tuple[int, int] = (50, 50)) -> tuple[Image.Image, tuple[int, int]]:
     if fit == "cover":
-        return ImageOps.fit(picture, size, method=Image.Resampling.LANCZOS), (0, 0)
+        centering = (pos[0] / 100, pos[1] / 100)
+        return ImageOps.fit(picture, size, method=Image.Resampling.LANCZOS, centering=centering), (0, 0)
     ratio = min(size[0] / picture.width, size[1] / picture.height)
     scaled = picture.resize((max(1, round(picture.width * ratio)), max(1, round(picture.height * ratio))),
                             Image.Resampling.LANCZOS)
-    return scaled, ((size[0] - scaled.width) // 2, (size[1] - scaled.height) // 2)
+    return scaled, ((size[0] - scaled.width) * pos[0] // 100, (size[1] - scaled.height) * pos[1] // 100)
 
 
 def _image(image, op, assets) -> None:
-    found = assets.sized(op["asset"], (op["w"], op["h"]), op["fit"]) if assets else None
+    pos = tuple(op.get("pos", (50, 50)))
+    found = assets.sized(op["asset"], (op["w"], op["h"]), op["fit"], pos) if assets else None
     if found is None:
         return
     scaled, (dx, dy) = found
