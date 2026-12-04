@@ -79,6 +79,6 @@ def test_renderer_follows_the_schedule(tmp_path):
     assert (pinned.page, pinned.brightness, pinned.power) == ("second", 10, True)
     assert renderer.frame(state.snapshot(), datetime(2026, 12, 7, 22, 30), 100.0).power is False
     first = renderer.frame(state.snapshot(), datetime(2026, 12, 7, 12, 0), 200.0)
-    later = renderer.frame(state.snapshot(), datetime(2026, 12, 7, 12, 0), 222.0)
+    later = renderer.frame(state.snapshot(), datetime(2026, 12, 7, 12, 0), 212.0)  # 112 s after rotation began
     assert (first.brightness, first.power) == (45, True)
     assert {first.page, later.page} == {"main", "second"}
