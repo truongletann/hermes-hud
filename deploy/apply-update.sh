@@ -9,11 +9,12 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/lib.sh"
 update="$BASE/data/update"
 max_bytes=$((21 * 1024 * 1024))
 version=""
+sha=""
 work="$(mktemp -d)"
 
 report() { # <done|failed> [reason]
     # shellcheck disable=SC2016  # expanded by the inner sh
-    printf '{"version": "%s", "status": "%s", "reason": "%s"}\n' "$version" "$1" "${2:-}" |
+    printf '{"version": "%s", "status": "%s", "reason": "%s", "sha256": "%s"}\n' "$version" "$1" "${2:-}" "${sha:-}" |
         as_agent sh -c 'cat > "$1.tmp" && mv -f "$1.tmp" "$1"' _ "$update/result.json"
 }
 

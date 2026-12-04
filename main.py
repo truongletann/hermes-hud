@@ -116,7 +116,10 @@ def run(settings: Settings) -> int:
             snapshot = state.snapshot()
             if snapshot.has_hermes and not has_hermes:
                 has_hermes = True
-                store.write_json("flags.json", {"has_hermes": True})
+                try:
+                    store.write_json("flags.json", {"has_hermes": True})
+                except OSError:
+                    log.warning("Could not remember that Hermes is present", exc_info=True)
             try:
                 installing = updater.installing()
                 if installing != snapshot.status.get("updating"):

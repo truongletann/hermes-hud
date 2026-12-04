@@ -29,7 +29,10 @@ def local_design(store: Store, orientation: str, theme_path: Path) -> dict | Non
     except (OSError, ValueError):
         return None
     design = legacy_theme_to_design(theme, orientation)
-    store.write_json("local.json", design)
+    try:
+        store.write_json("local.json", design)
+    except OSError:
+        log.warning("Could not save the converted theme", exc_info=True)
     return design
 
 

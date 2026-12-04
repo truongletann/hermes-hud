@@ -61,7 +61,7 @@ class FakeCommands:
 
 class FakeUpdater:
     def __init__(self):
-        self.offers = []
+        self.offers, self.available = [], None
 
     def offer(self, release, auto_update):
         self.offers.append((release, auto_update))

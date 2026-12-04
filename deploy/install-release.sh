@@ -14,8 +14,6 @@ legacy_home=""
 if [[ -f "$legacy_unit" ]]; then
     legacy_home="$(sed -n 's/^WorkingDirectory=//p' "$legacy_unit" | head -n 1)"
     legacy_home="${legacy_home//%%/%}"
-    systemctl disable --now turzx-custom.service || true  # two services cannot share the screen
-    rm -f -- "$legacy_unit"
 fi
 
 mkdir -p "$BASE" "$ETC"
@@ -77,6 +75,12 @@ if [[ -z "$PREFIX" ]]; then
     chown -R hermes-hud:hermes-hud "$BASE/data"
 fi
 chmod 0700 "$BASE/data"
+
+# Only now that the new build exists: two services cannot share the screen.
+if [[ -f "$legacy_unit" ]]; then
+    systemctl disable --now turzx-custom.service || true
+    rm -f -- "$legacy_unit"
+fi
 
 previous="$(current_release)"
 swap_current "releases/$version"

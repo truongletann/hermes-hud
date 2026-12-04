@@ -122,15 +122,18 @@ def create_api(settings: Settings, state: State, renderer: Renderer, local: Loca
                    for key, value in design["theme"]["palette"].items()}
         status = sync.status
         return {
-            "paired": status["paired"], "hub_enabled": settings.hub_enabled, "hub_url": settings.hub_url,
+            "paired": locked(), "hub_enabled": settings.hub_enabled, "hub_url": settings.hub_url,
             "pairing_code": status["pairing_code"], "version": __version__,
             "width": renderer.frame_size[0], "height": renderer.frame_size[1],
             "title": saved.get("title", ""), "palette": palette,
             "background": background.get("color", "#0B1016"), "widgets": widgets,
         }
 
+    def locked() -> bool:
+        return settings.hub_enabled and sync.paired
+
     def require_unpaired() -> None:
-        if sync.paired:
+        if locked():
             raise HTTPException(409, "Paired with the hub; edit this screen there")
 
     @api.get("/settings/design", dependencies=[Depends(web_auth)])
@@ -149,7 +152,7 @@ def create_api(settings: Settings, state: State, renderer: Renderer, local: Loca
     @api.post("/settings/preview", dependencies=[Depends(web_auth), Depends(settings_write)])
     def preview(payload: LocalSettings | None = None):
         snapshot = state.snapshot()
-        if payload is not None and not sync.paired:
+        if payload is not None and not locked():
             design, overrides = local.compose(payload.model_dump(exclude_none=True))
             snapshot = replace(snapshot, design=design, overrides=overrides, schedule=None, screen_override=None)
         image = BytesIO()

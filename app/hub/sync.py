@@ -19,6 +19,7 @@ PAIR_POLL_S = 10
 RELEASE_CHECK_S = 86400
 BACKOFF_S = (60, 120, 240, 300)
 SLOW_S = 300
+OFFER_EVERY_S = 600
 
 
 class SyncLoop:
@@ -37,6 +38,8 @@ class SyncLoop:
         self._window_start = clock()
         self._release_at: float | None = None
         self._assets: list[str] = []
+        self._bad: set[str] = set()
+        self._offer_at = 0.0
         self._reload = False
 
     # --- public ---------------------------------------------------------
@@ -87,6 +90,10 @@ class SyncLoop:
             if status == 200:
                 self.updater.offer(body, auto_update=True)
             return 1
+        if self.updater.available and now >= self._offer_at:
+            # Quiet hours may start long after the daily check: ask again until it installs.
+            self._offer_at = now + OFFER_EVERY_S
+            self.updater.offer(self.updater.available, auto_update=True)
         if now - self._window_start >= PAIR_WINDOW_S:
             self.code = None
             return min(600.0, max(1.0, self._release_at + RELEASE_CHECK_S - now))
@@ -153,9 +160,11 @@ class SyncLoop:
             self.store.save_config(rev, config)
             self._reload = False
             apply_config(self.state, config, self.fallback_design(), self.settings.device_name)
-            snapshot = self.state.snapshot()
-            self._assets = [sha for sha in wanted_assets(snapshot.design, snapshot.overrides)
-                            if not self.store.has_asset(sha)]
+            self._bad.clear()
+        # Every time, so a restart or a cut connection never loses an image for good.
+        snapshot = self.state.snapshot()
+        self._assets = [sha for sha in wanted_assets(snapshot.design, snapshot.overrides)
+                        if sha not in self._bad and not self.store.has_asset(sha)]
         data, data_rev = answer.get("data"), answer.get("data_rev")
         if isinstance(data, dict) and type(data_rev) is int:
             self.store.save_data(data_rev, data)
@@ -174,7 +183,8 @@ class SyncLoop:
             self.store.save_asset(sha, fetch_asset(self.client, token, sha))
             self.state.changed.set()
         except (BadAsset, requests.HTTPError) as exc:
-            log.warning("Skipping image: %s", exc)  # retried when the configuration changes
+            log.warning("Skipping image: %s", exc)
+            self._bad.add(sha)  # retried when the configuration changes
         return 0 if self._assets else 1
 
     def _failed(self) -> float:
