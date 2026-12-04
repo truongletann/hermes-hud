@@ -1,5 +1,5 @@
 """cpu, temp, ram, disk, net, uptime."""
-from app.design.widgets.common import (DASH, Ctx, clamp, decimal, duration, fit_size, half_up, line_height, percent,
+from app.design.widgets.common import (DASH, Ctx, ascent, clamp, decimal, duration, fit_size, half_up, line_height, percent,
                                        rate, size_pair)
 
 
@@ -44,13 +44,39 @@ def _one_line(ctx: Ctx, text: str, color: str) -> None:
     ctx.text(top, text, size, color=color)
 
 
-def _aside(ctx: Ctx, label: str, detail: str) -> None:
-    """A detail with no line of its own goes right of the caption, when both fit."""
+def _aside(ctx: Ctx, label: str, detail: str, number: tuple | None = None) -> None:
+    """A detail with no line of its own goes right of the caption, with 3 characters of air.
+    A CPU's two facts that do not fit there go right of the number (`number` is its top,
+    text, size and font): both, or the second one while the first stays by the caption."""
+    if not detail:
+        return
     size = ctx.label_size
-    for text in (detail, detail.split(" · ")[0]):  # the first fact alone when both are too wide; 3 characters of air
-        if text and (len(label) + len(text) + 3) * size * 6 // 10 <= ctx.w:
-            ctx.text(ctx.y, text, size, color=ctx.palette["muted"], align="right")
-            return
+    facts = detail.split(" · ")
+
+    def fits_caption(text: str) -> bool:
+        return (len(label) + len(text) + 3) * size * 6 // 10 <= ctx.w
+
+    def beside(text: str) -> bool:
+        if number is None:
+            return False
+        top, shown, number_size, font = number
+        if len(shown) * number_size * 6 // 10 + (len(text) + 2) * size * 6 // 10 > ctx.w:
+            return False
+        ctx.text(top + ascent(font, number_size) - ascent(ctx.text_font, size), text, size,
+                 color=ctx.palette["muted"], align="right")
+        return True
+
+    def caption(text: str) -> bool:
+        if not fits_caption(text):
+            return False
+        ctx.text(ctx.y, text, size, color=ctx.palette["muted"], align="right")
+        return True
+
+    if caption(detail) or (len(facts) > 1 and beside(detail)):
+        return
+    caption(facts[0])
+    if len(facts) > 1:
+        beside(facts[1])
 
 
 def gauge(ctx: Ctx) -> None:
@@ -95,7 +121,7 @@ def gauge(ctx: Ctx) -> None:
         plot += 2
         ctx.history(samples, ctx.props["history_s"] // 2, ctx.x, plot, ctx.w, bottom - plot, 100, ink)
         if not under:
-            _aside(ctx, label, detail)
+            _aside(ctx, label, detail, (top, text, size, font))
         return
 
     bar = view == "bar"
@@ -113,7 +139,7 @@ def gauge(ctx: Ctx) -> None:
         ctx.box(ctx.x, bottom - 4, ctx.w, 4, ctx.track, 2)
         ctx.box(ctx.x, bottom - 4, half_up(ctx.w * level / 100), 4, ink, 2)
     if not shown:
-        _aside(ctx, label, detail)
+        _aside(ctx, label, detail, (top, text, size, font))
 
 
 def net(ctx: Ctx) -> None:

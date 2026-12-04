@@ -97,7 +97,7 @@ def test_a_detail_beside_the_caption_keeps_a_clear_gap():
     design = design_of(case)
     for widget in design["pages"][0]["widgets"]:
         if widget["type"] == "cpu":
-            widget["w"], widget["h"] = 5, 2
+            widget["w"], widget["h"] = 4, 2
             widget["props"]["view"] = "bar"
     design["pages"][0]["widgets"] = [w for w in design["pages"][0]["widgets"] if w["type"] == "cpu"]
     snapshot = json.loads((FIXTURES / "snapshots" / "base.json").read_text(encoding="utf-8"))
@@ -105,3 +105,26 @@ def test_a_detail_beside_the_caption_keeps_a_clear_gap():
     label, detail = [op for op in ops if op["op"] == "text" and op["size"] == 10][:2]
     gap = label["w"] - (len(label["text"]) + len(detail["text"])) * 6
     assert label["text"].startswith("CPU") and gap >= 18, (label["text"], detail["text"], gap)
+
+
+@pytest.mark.parametrize("width,beside,caption", [
+    (5, "4 cores · 2,9 GHz", None),  # all of it beside the number
+    (4, "2,9 GHz", "4 cores"),       # split between the caption and the number line
+])
+@pytest.mark.parametrize("view", ["bar", "history"])
+def test_a_small_cpu_block_still_shows_the_clock_speed(view, width, beside, caption):
+    design = design_of(CASES["tong-quan-doc"])
+    cpu = next(w for w in design["pages"][0]["widgets"] if w["type"] == "cpu")
+    cpu.update({"w": width, "h": 2})
+    cpu["props"]["view"] = view
+    design["pages"][0]["widgets"] = [cpu]
+    snapshot = json.loads((FIXTURES / "snapshots" / "base.json").read_text(encoding="utf-8"))
+    ops = [op for op in layout(design, design["pages"][0]["id"], snapshot, {}) if op["op"] == "text"]
+    shown = {op["text"]: op for op in ops}
+    number = shown["23%"]
+    assert shown[beside]["align"] == "right"
+    assert number["baseline"] - 8 <= shown[beside]["baseline"] <= number["baseline"]
+    room = shown[beside]["w"] - len("23%") * number["size"] * 6 // 10 - len(beside) * shown[beside]["size"] * 6 // 10
+    assert room >= 10, room
+    if caption:
+        assert shown[caption]["baseline"] == shown["CPU · 48 °C"]["baseline"]
