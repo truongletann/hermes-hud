@@ -1,0 +1,50 @@
+{
+  "mono": {
+    "file": "JetBrainsMono-Regular.ttf",
+    "ascent": 1020,
+    "descent": -300,
+    "upm": 1000
+  },
+  "mono-bold": {
+    "file": "JetBrainsMono-Bold.ttf",
+    "ascent": 1020,
+    "descent": -300,
+    "upm": 1000
+  },
+  "sans": {
+    "file": "BeVietnamPro-Regular.ttf",
+    "ascent": 1000,
+    "descent": -265,
+    "upm": 1000
+  },
+  "sans-bold": {
+    "file": "BeVietnamPro-SemiBold.ttf",
+    "ascent": 1000,
+    "descent": -265,
+    "upm": 1000
+  },
+  "display": {
+    "file": "BricolageGrotesque-SemiBold.ttf",
+    "ascent": 930,
+    "descent": -270,
+    "upm": 1000
+  },
+  "inter": {
+    "file": "Inter-Regular.ttf",
+    "ascent": 1984,
+    "descent": -494,
+    "upm": 2048
+  },
+  "inter-bold": {
+    "file": "Inter-SemiBold.ttf",
+    "ascent": 1984,
+    "descent": -494,
+    "upm": 2048
+  },
+  "serif": {
+    "file": "Lora-Regular.ttf",
+    "ascent": 1006,
+    "descent": -274,
+    "upm": 1000
+  }
+}
